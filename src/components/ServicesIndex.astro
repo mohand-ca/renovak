@@ -1,0 +1,99 @@
+---
+import { useTranslations, localize, localizedPath, type Lang } from '../i18n/utils';
+import { Icon } from 'astro-icon/components';
+import { getCollection } from 'astro:content';
+import PageHeader from './PageHeader.astro';
+import CtaBand from './CtaBand.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<PageHeader
+  lang={lang}
+  eyebrow={t('pages.services.eyebrow')}
+  title={t('pages.services.title')}
+  subtitle={t('pages.services.subtitle')}
+  breadcrumb={[{ label: t('nav.services') }]}
+/>
+
+<section class="section">
+  <div class="u-container">
+    <div class="svc-grid">
+      {
+        services.map((svc, i) => (
+          <a href={localizedPath(`/services/${svc.id}`, lang)} class="svc-card reveal" data-delay={i * 60}>
+            <span class="svc-card__icon"><Icon name={`lucide:${svc.data.icon}`} /></span>
+            <h2 class="svc-card__title">{localize(svc.data.title, lang)}</h2>
+            <p class="svc-card__desc">{localize(svc.data.summary, lang)}</p>
+            <span class="svc-card__cta">
+              {t('pages.services.card_cta')} <Icon name="lucide:arrow-right" />
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<CtaBand lang={lang} />
+
+<style>
+  .svc-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  @media (min-width: 640px) { .svc-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .svc-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .svc-card {
+    display: flex;
+    flex-direction: column;
+    color: inherit;
+    text-decoration: none;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-xl);
+    padding: 2rem;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.3s var(--ease-out-soft), box-shadow 0.3s var(--ease-out-soft),
+      border-color 0.3s var(--ease-out-soft);
+  }
+  .svc-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lift);
+    border-color: color-mix(in srgb, var(--color-sage) 40%, var(--color-line));
+  }
+  .svc-card__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 0.9rem;
+    background: var(--color-sage-100);
+    color: var(--color-sage-600);
+    margin-bottom: 1.25rem;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  .svc-card__icon :global(svg) { width: 1.6rem; height: 1.6rem; }
+  .svc-card:hover .svc-card__icon { background: var(--color-ink); color: var(--color-paper); }
+  .svc-card__title { font-size: 1.35rem; margin-bottom: 0.5rem; }
+  .svc-card__desc { color: var(--color-muted); line-height: 1.55; flex-grow: 1; }
+  .svc-card__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 1.25rem;
+    font-family: var(--font-display);
+    font-weight: 500;
+    color: var(--color-sage-600);
+  }
+  .svc-card__cta :global(svg) { width: 1rem; height: 1rem; transition: transform 0.25s var(--ease-out-soft); }
+  .svc-card:hover .svc-card__cta :global(svg) { transform: translateX(3px); }
+</style>

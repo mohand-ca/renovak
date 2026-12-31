@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServiceDetail from '../../components/ServiceDetail.astro';
+import { localize } from '../../i18n/utils';
+import { site } from '../../config/site';
+
+export async function getStaticPaths() {
+  const services = await getCollection('services');
+  return services.map((service) => ({ params: { slug: service.id }, props: { service } }));
+}
+
+const lang = 'fr';
+const { service } = Astro.props;
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${localize(service.data.title, lang)} — ${site.name}`}
+  description={localize(service.data.summary, lang)}
+>
+  <ServiceDetail lang={lang} service={service} />
+</BaseLayout>

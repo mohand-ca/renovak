@@ -1,0 +1,186 @@
+{
+  "meta": {
+    "title": "{siteName} — Renovation & Construction, Greater Montreal",
+    "description": "{siteName}: general contractor for residential and commercial renovation across Greater Montreal. Kitchens, bathrooms, basements, additions. Free quote."
+  },
+  "nav": {
+    "services": "Services",
+    "realisations": "Projects",
+    "process": "Our Process",
+    "about": "About",
+    "avis": "Reviews",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "quote": "Free Quote",
+    "skip": "Skip to content"
+  },
+  "pages": {
+    "services": {
+      "eyebrow": "Our Services",
+      "title": "Careful work, for every room.",
+      "subtitle": "Residential and commercial — one accountable contractor, from plan to finish.",
+      "card_cta": "View service"
+    },
+    "service": {
+      "features_title": "What's included",
+      "other_title": "Other services"
+    },
+    "realisations": {
+      "eyebrow": "Projects",
+      "title": "Our recent projects.",
+      "subtitle": "A glimpse of our craft, in real Greater Montreal homes.",
+      "filter_all": "All",
+      "view": "View project",
+      "empty": "No project in this category yet."
+    },
+    "project": {
+      "about_title": "About the project",
+      "category": "Category",
+      "location": "Area",
+      "year": "Year",
+      "back": "Back to projects",
+      "more": "More projects"
+    },
+    "avis": {
+      "eyebrow": "Testimonials",
+      "title": "What our clients say about us.",
+      "subtitle": "Our clients' satisfaction is our best advertising."
+    },
+    "about": {
+      "eyebrow": "About",
+      "title": "A trusted contractor, close to home.",
+      "subtitle": "{siteName} is a team of building enthusiasts serving Greater Montreal.",
+      "body1": "Demo text — tell the company's story, values and team here. Since its founding, {siteName} has helped homeowners transform their homes with the same commitment: careful work, at a fixed price and on schedule.",
+      "body2": "Our approach puts the plan before the shovel: we take the time to understand your needs before starting, to avoid bad surprises.",
+      "values_title": "Our values"
+    },
+    "contact": {
+      "eyebrow": "Contact",
+      "title": "Let's talk about your project.",
+      "subtitle": "Get a detailed, free quote. We get back to you quickly.",
+      "info_title": "Our contact details",
+      "form_title": "Quote request"
+    }
+  },
+  "lang": {
+    "switch": "Français",
+    "label": "Change language"
+  },
+  "hero": {
+    "eyebrow": "General Contractor · Greater Montreal",
+    "title_lead": "We renovate",
+    "title_emph": "without the surprises.",
+    "subtitle": "From a kitchen refresh to a full addition, {siteName} delivers clean work, at a fixed price and on schedule. One point of contact, from the first plan to the last screw.",
+    "cta_primary": "Get my quote",
+    "cta_secondary": "See our work",
+    "trust": "RBQ licensed · Insured & bonded · Written warranty"
+  },
+  "services": {
+    "eyebrow": "Our Services",
+    "title": "Everything your building needs.",
+    "subtitle": "Residential and commercial. One accountable contractor for the whole project.",
+    "cta": "Discuss my project",
+    "items": [
+      { "title": "Kitchen", "desc": "Design, cabinetry, countertops and turnkey finishing." },
+      { "title": "Bathroom", "desc": "Tiled showers, plumbing, ventilation and lighting." },
+      { "title": "Basement", "desc": "Full build-out: insulation, flooring, bedroom and powder room." },
+      { "title": "Home Addition", "desc": "Extensions, second storeys, structure and foundation." },
+      { "title": "Roofing & Siding", "desc": "Roofing, windows, doors and exterior cladding." },
+      { "title": "Commercial", "desc": "Fit-outs for offices, retail and commercial spaces." }
+    ]
+  },
+  "why": {
+    "eyebrow": "Why {siteName}",
+    "title": "Peace of mind, in writing.",
+    "subtitle": "Renovation is stressful for good reasons. We built the way we work to remove every one of them.",
+    "points": [
+      { "title": "Fixed price, no surprises", "desc": "A clear, detailed contract. The agreed price is the price you pay — any change is approved in writing before work begins." },
+      { "title": "Schedule you can trust", "desc": "A realistic timeline from day one and a project manager who keeps you posted every week." },
+      { "title": "One person accountable", "desc": "From plan to final inspection, a single point of contact coordinates every trade." },
+      { "title": "Guaranteed work", "desc": "A written workmanship warranty, on top of manufacturer and GCR coverage." }
+    ]
+  },
+  "badges": {
+    "title": "Accredited and recognized"
+  },
+  "gallery": {
+    "eyebrow": "Projects",
+    "title": "Real results, in real homes.",
+    "subtitle": "Drag to compare before and after.",
+    "before": "Before",
+    "after": "After",
+    "cta": "View more projects"
+  },
+  "stats": {
+    "years": "Years of experience",
+    "projects": "Projects delivered",
+    "rating": "Average client rating",
+    "satisfaction": "Satisfied clients"
+  },
+  "testimonials": {
+    "eyebrow": "Testimonials",
+    "title": "What our clients say.",
+    "items": [
+      { "quote": "Clean, punctual team that actually listened. Our kitchen was delivered exactly as promised, to the day.", "name": "Marie-Claude L.", "location": "Rosemont" },
+      { "quote": "The fixed price put us at ease from the start. No surprise extras, flawless communication throughout.", "name": "David T.", "location": "Laval" },
+      { "quote": "A major addition handled masterfully. We recommend {siteName} without hesitation.", "name": "Sophie & Marc", "location": "Longueuil" }
+    ]
+  },
+  "process": {
+    "eyebrow": "Our Process",
+    "title": "Four steps, zero guesswork.",
+    "subtitle": "A proven method that puts the plan before the shovel.",
+    "steps": [
+      { "title": "Meet & envision", "desc": "We visit, listen to your needs and budget, and define the scope of the project." },
+      { "title": "Plan & fixed price", "desc": "You get a detailed quote and a clear schedule — before any commitment." },
+      { "title": "Execution", "desc": "Our crews do the work cleanly, with a weekly progress update." },
+      { "title": "Handover & warranty", "desc": "Final walkthrough with you, full clean-up and a written warranty in hand." }
+    ]
+  },
+  "area": {
+    "eyebrow": "Service Area",
+    "title": "Serving Greater Montreal.",
+    "subtitle": "{siteName} works across the island of Montreal and the north and south shores.",
+    "cities": ["Montreal", "Laval", "Longueuil", "North Shore", "South Shore", "West Island"],
+    "note": "Don't see your area? Reach out — we often travel further."
+  },
+  "faq": {
+    "eyebrow": "Frequently Asked",
+    "title": "Answers before you start.",
+    "items": [
+      { "q": "Is the quote really free?", "a": "Yes. The visit and the detailed quote are free and with no obligation. You leave with a clear price." },
+      { "q": "Can the price change during the project?", "a": "The agreed price is fixed. Any change requested along the way is priced and approved in writing before it's carried out." },
+      { "q": "Are you RBQ licensed and insured?", "a": "Yes. {siteName} holds a valid RBQ licence, carries liability insurance and is bonded. Proof is provided on request." },
+      { "q": "How long does a typical project take?", "a": "A bathroom usually takes 2–3 weeks, a kitchen 3–5, an addition several months. We set a realistic schedule up front." },
+      { "q": "Do you offer a warranty?", "a": "Yes, a written workmanship warranty, in addition to manufacturer warranties and, where applicable, Garantie de construction résidentielle (GCR)." }
+    ]
+  },
+  "cta": {
+    "eyebrow": "Ready to start?",
+    "title": "Let's talk about your project.",
+    "subtitle": "Get a detailed, free quote. We get back to you quickly.",
+    "button": "Request my quote",
+    "or": "or call us at",
+    "name": "Full name",
+    "phone": "Phone",
+    "email": "Email",
+    "project": "Describe your project",
+    "send": "Send request",
+    "privacy": "Your information stays confidential.",
+    "placeholder_note": "Demo form — submission wiring will be added with the quote feature."
+  },
+  "footer": {
+    "tagline": "Careful renovation and construction across Greater Montreal.",
+    "nav_title": "Navigation",
+    "services_title": "Services",
+    "contact_title": "Contact",
+    "hours_title": "Business hours",
+    "weekdays": "Mon – Fri",
+    "saturday": "Saturday",
+    "sunday": "Sunday",
+    "closed": "Closed",
+    "rbq": "RBQ licence",
+    "rights": "All rights reserved.",
+    "built_note": "Demo content — to be replaced with the client's real information."
+  }
+}

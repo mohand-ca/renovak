@@ -1,0 +1,59 @@
+# 4. Progression
+
+## Phase 0 — Design (preuve) ✅
+
+Page d'accueil **complète et bilingue** (FR + EN), validée visuellement (Playwright, desktop + mobile) :
+
+- Header sticky (logo, nav, sélecteur FR/EN, tél, CTA) + **menu hamburger mobile** (testé, fonctionnel).
+- **Hero immersif** : contenu **centré**, fond **bleu-sarcelle animé** (fondu entre 3 scènes + zoom
+  lent Ken Burns), barre de stats, indicateur de défilement.
+- Grille de 6 services, section « Pourquoi nous » (foncée), **bande d'accréditations défilante**,
+  **slider avant/après** + vignettes, **statistiques à compteurs animés**, témoignages, démarche en
+  4 étapes, **zone desservie avec vraie carte OpenStreetMap du Grand Montréal**, FAQ (accordéon),
+  section CTA avec formulaire de démo, footer complet.
+- SEO de base (meta, Open Graph, canonical, JSON-LD `GeneralContractor`, `lang`).
+
+### Itérations de design intégrées (retours client)
+
+1. Hero refait en **immersif plein écran** (au lieu du split initial).
+2. Plus de **vie** : compteurs animés, marquee d'accréditations, animations d'entrée.
+3. **Espacement** corrigé (le padding `.section` était scopé à un seul composant → sections collées ;
+   rythme vertical désormais **global**).
+4. **Logo** retravaillé : badge « R » (dégradé sauge→ink) + point terracotta signature + wordmark.
+5. Hero **centré** (au lieu d'aligné à gauche).
+6. Hero **rempli** (titre agrandi, répartition verticale, stats ancrées en bas) — fini le vide.
+7. Titre du hero **droit** (retrait de l'italique).
+8. Fond du hero : d'abord éclairci (version claire, refusée), puis réglé en **bleu-sarcelle vibrant**
+   (ni noir ni clair).
+9. En-tête mobile : texte **lisible dès le haut** (l'en-tête est sur fond clair, pas sur le hero).
+10. **Carte de Montréal** : remplacement du visuel décoratif par une **vraie carte OSM**.
+11. Coordonnées réelles intégrées (téléphone + courriel).
+
+Statut : ✅ terminée, en **validation itérative** avec le client.
+
+## Phase 1 — Site multi-pages ✅ (ossature)
+
+Passage d'une page unique à un **site multi-pages** (32 pages générées, FR + EN) via
+**Content Collections** (`src/content.config.ts`, loaders `glob`/`file`) :
+
+- **Collections de contenu** (éditables en fichiers, sans CMS) : `services`, `projets`, `avis`
+  (`src/content/`). Champs **bilingues** `{ fr, en }`.
+- **Pages** : `/services` + une page par service (`/services/[slug]`), `/realisations` (galerie
+  filtrable) + une page par projet (`/realisations/[slug]`), `/avis`, `/a-propos`, `/contact`
+  (formulaire + carte OSM), chacune avec miroir EN.
+- **Navigation** : Header et Footer pointent vers les pages ; l'accueil (résumé) renvoie vers les
+  pages détaillées (cartes services → pages, « voir tout » → galerie/avis).
+- Composants : `PageHeader`, `ProjectCard`, `CtaBand`, `ServicesIndex`, `ServiceDetail`,
+  `RealisationsIndex`, `ProjectDetail`, `AvisPage`, `AboutPage`, `ContactPage`.
+- Helper de routes nommées `route(key, lang)` (slugs pouvant différer : `/a-propos` vs `/en/about`).
+
+### Reste à faire sur le multi-pages
+- [ ] Remplir le vrai contenu des pages (textes services/projets, placeholders à remplacer).
+- [ ] Déplacer vers i18n les quelques textes encore en ligne dans `Hero`/`BeforeAfter`/`ServiceArea`.
+- [ ] SEO complet : sitemap, `hreflang`, Open Graph images.
+- [ ] **Intégrer les vraies photos** (hero en image de fond + galerie/projets) — levier n°1 demandé par le client.
+
+## Phase 2 — Extensions (architecture déjà prête)
+
+- [ ] Blog via Content Collections.
+- [ ] Formulaire de **devis** fonctionnel (branchement backend : route API Astro vs service tiers — à décider).

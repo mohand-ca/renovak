@@ -1,0 +1,98 @@
+---
+import { localize, localizedPath, type Lang } from '../i18n/utils';
+import Placeholder from './Placeholder.astro';
+import { Icon } from 'astro-icon/components';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  lang: Lang;
+  project: CollectionEntry<'projets'>;
+}
+const { lang, project } = Astro.props;
+const { data, id } = project;
+const href = localizedPath(`/realisations/${id}`, lang);
+---
+
+<a href={href} class="project-card">
+  <div class="project-card__media">
+    <Placeholder
+      variant={data.variant as 1 | 2 | 3 | 4 | 5 | 6}
+      ratio="4/3"
+      label={localize(data.category, lang)}
+      icon="camera"
+    />
+    <span class="project-card__cat">{localize(data.category, lang)}</span>
+  </div>
+  <div class="project-card__body">
+    <h3 class="project-card__title">{localize(data.title, lang)}</h3>
+    <p class="project-card__meta">
+      <Icon name="lucide:map-pin" />
+      {data.location}{data.year ? ` · ${data.year}` : ''}
+    </p>
+  </div>
+  <span class="project-card__arrow" aria-hidden="true"><Icon name="lucide:arrow-up-right" /></span>
+</a>
+
+<style>
+  .project-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.3s var(--ease-out-soft), box-shadow 0.3s var(--ease-out-soft),
+      border-color 0.3s var(--ease-out-soft);
+  }
+  .project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lift);
+    border-color: color-mix(in srgb, var(--color-sage) 40%, var(--color-line));
+  }
+  .project-card__media { position: relative; }
+  .project-card__media :global(.ph) { border-radius: 0; }
+  .project-card__cat {
+    position: absolute;
+    top: 0.85rem;
+    left: 0.85rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: color-mix(in srgb, var(--color-ink) 82%, transparent);
+    color: var(--color-paper);
+    backdrop-filter: blur(3px);
+  }
+  .project-card__body { padding: 1.25rem 1.35rem 1.5rem; }
+  .project-card__title { font-size: 1.2rem; margin-bottom: 0.4rem; }
+  .project-card__meta {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+    color: var(--color-muted);
+  }
+  .project-card__meta :global(svg) { width: 0.95rem; height: 0.95rem; color: var(--color-sage-600); }
+  .project-card__arrow {
+    position: absolute;
+    top: 0.85rem;
+    right: 0.85rem;
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 999px;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    box-shadow: var(--shadow-soft);
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity 0.3s ease, transform 0.3s var(--ease-out-soft);
+  }
+  .project-card__arrow :global(svg) { width: 1.1rem; height: 1.1rem; }
+  .project-card:hover .project-card__arrow { opacity: 1; transform: none; }
+</style>

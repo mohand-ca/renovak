@@ -1,0 +1,178 @@
+---
+import { site } from '../config/site';
+import { useTranslations, localize, localizedPath, route, type Lang } from '../i18n/utils';
+import { Icon } from 'astro-icon/components';
+import { getCollection } from 'astro:content';
+import Logo from './Logo.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const year = new Date().getFullYear();
+
+const navLinks = [
+  { label: t('nav.services'), href: route('services', lang) },
+  { label: t('nav.realisations'), href: route('realisations', lang) },
+  { label: t('nav.avis'), href: route('avis', lang) },
+  { label: t('nav.about'), href: route('about', lang) },
+  { label: t('nav.contact'), href: route('contact', lang) },
+];
+const serviceLinks = (await getCollection('services'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((s) => ({ label: localize(s.data.title, lang), href: localizedPath(`/services/${s.id}`, lang) }));
+
+const socials = [
+  { key: 'facebook', icon: 'facebook', href: site.social.facebook },
+  { key: 'instagram', icon: 'instagram', href: site.social.instagram },
+  { key: 'linkedin', icon: 'linkedin', href: site.social.linkedin },
+].filter((s) => s.href);
+---
+
+<footer class="footer">
+  <div class="u-container footer__grid">
+    <div class="footer__brand">
+      <Logo lang={lang} tone="dark" />
+      <p class="footer__tagline">{t('footer.tagline')}</p>
+      {
+        socials.length > 0 && (
+          <div class="footer__social">
+            {socials.map((s) => (
+              <a href={s.href} class="footer__social-link" aria-label={s.key} target="_blank" rel="noopener">
+                <Icon name={`lucide:${s.icon}`} />
+              </a>
+            ))}
+          </div>
+        )
+      }
+    </div>
+
+    <nav class="footer__col" aria-label={t('footer.nav_title')}>
+      <h3 class="footer__col-title">{t('footer.nav_title')}</h3>
+      <ul>
+        {navLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="footer__col">
+      <h3 class="footer__col-title">{t('footer.services_title')}</h3>
+      <ul>
+        {serviceLinks.map((s) => <li><a href={s.href}>{s.label}</a></li>)}
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h3 class="footer__col-title">{t('footer.contact_title')}</h3>
+      <ul class="footer__contact">
+        <li><Icon name="lucide:phone" /> <a href={site.phone.href}>{site.phone.display}</a></li>
+        <li><Icon name="lucide:mail" /> <a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li>
+          <Icon name="lucide:map-pin" />
+          <span>{site.address.city}, {site.address.province}</span>
+        </li>
+        <li><Icon name="lucide:shield" /> <span>{t('footer.rbq')} {site.rbq}</span></li>
+      </ul>
+      <div class="footer__hours">
+        <h4>{t('footer.hours_title')}</h4>
+        <p>{t('footer.weekdays')} · {site.hours.weekdays}</p>
+        <p>{t('footer.saturday')} · {site.hours.saturday}</p>
+        <p>{t('footer.sunday')} · {t('footer.closed')}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <div class="u-container footer__bottom-inner">
+      <p>© {year} {site.name}. {t('footer.rights')}</p>
+      <p class="footer__demo">{t('footer.built_note')}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--color-ink-950);
+    color: color-mix(in srgb, var(--color-paper) 72%, transparent);
+    padding-top: 4.5rem;
+  }
+  .footer__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding-bottom: 3.5rem;
+  }
+  @media (min-width: 640px) { .footer__grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) { .footer__grid { grid-template-columns: 1.6fr 1fr 1fr 1.4fr; gap: 3rem; } }
+
+  .footer__tagline {
+    margin-top: 1rem;
+    max-width: 22rem;
+    line-height: 1.6;
+    font-size: 0.95rem;
+  }
+  .footer__social { display: flex; gap: 0.6rem; margin-top: 1.5rem; }
+  .footer__social-link {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, white 14%, transparent);
+    color: var(--color-paper);
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-out-soft);
+  }
+  .footer__social-link :global(svg) { width: 1.15rem; height: 1.15rem; }
+  .footer__social-link:hover {
+    background: var(--color-sage);
+    border-color: var(--color-sage);
+    transform: translateY(-2px);
+  }
+
+  .footer__col-title {
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--color-paper) 55%, transparent);
+    margin-bottom: 1rem;
+  }
+  .footer__col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer__col a { color: inherit; transition: color 0.2s ease; font-size: 0.95rem; }
+  .footer__col a:hover { color: var(--color-sage); }
+
+  .footer__contact li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.95rem;
+  }
+  .footer__contact :global(svg) { width: 1.05rem; height: 1.05rem; color: var(--color-sage); flex-shrink: 0; }
+
+  .footer__hours { margin-top: 1.5rem; }
+  .footer__hours h4 {
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--color-paper) 55%, transparent);
+    margin-bottom: 0.6rem;
+  }
+  .footer__hours p { font-size: 0.9rem; margin: 0.2rem 0; }
+
+  .footer__bottom {
+    border-top: 1px solid color-mix(in srgb, white 9%, transparent);
+    padding-block: 1.5rem;
+  }
+  .footer__bottom-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: color-mix(in srgb, var(--color-paper) 50%, transparent);
+  }
+  @media (min-width: 640px) { .footer__bottom-inner { flex-direction: row; align-items: center; } }
+  .footer__demo { font-style: italic; }
+</style>

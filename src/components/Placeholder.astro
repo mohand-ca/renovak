@@ -1,0 +1,109 @@
+---
+/**
+ * Image de substitution UNIFIÉE.
+ * Tant que le client n'a pas fourni ses photos, toutes les « images » partagent
+ * le même traitement (dégradé de marque + grain + cadre d'angle) pour que le
+ * site paraisse art-dirigé et non « template avec du stock dépareillé ».
+ *
+ * Remplacement futur : échanger ce composant par <img> / <Image> Astro.
+ */
+interface Props {
+  variant?: 1 | 2 | 3 | 4 | 5 | 6;
+  label?: string;
+  class?: string;
+  ratio?: string; // ex. "4/3", "16/9", "3/4"
+  icon?: string; // nom d'icône lucide
+}
+const { variant = 1, label, class: className = '', ratio = '4/3', icon = 'image' } = Astro.props;
+
+import { Icon } from 'astro-icon/components';
+
+const gradients: Record<number, string> = {
+  1: 'linear-gradient(145deg, #1d4256 0%, #122e3f 55%, #0c2130 100%)',
+  2: 'linear-gradient(145deg, #2b4a44 0%, #1f3a38 60%, #14302f 100%)',
+  3: 'linear-gradient(150deg, #3a3a40 0%, #26262b 60%, #1a1a1e 100%)',
+  4: 'linear-gradient(145deg, #15323f 0%, #0e2535 100%)',
+  5: 'linear-gradient(150deg, #42332c 0%, #2c231d 100%)',
+  6: 'linear-gradient(145deg, #577664 0%, #3f5a4d 100%)',
+};
+---
+
+<div
+  class:list={['ph grain', className]}
+  style={`--ph-grad:${gradients[variant]}; aspect-ratio:${ratio};`}
+>
+  <span class="ph__bracket ph__bracket--tl" aria-hidden="true"></span>
+  <span class="ph__bracket ph__bracket--br" aria-hidden="true"></span>
+  {
+    label && (
+      <span class="ph__label">
+        <Icon name={`lucide:${icon}`} />
+        {label}
+      </span>
+    )
+  }
+</div>
+
+<style>
+  .ph {
+    position: relative;
+    width: 100%;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    background: var(--ph-grad);
+    box-shadow: var(--shadow-soft);
+    display: grid;
+    place-items: center;
+  }
+  /* glow radial doux pour donner de la lumière */
+  .ph::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      120% 90% at 30% 15%,
+      rgba(255, 255, 255, 0.14),
+      transparent 55%
+    );
+    pointer-events: none;
+  }
+  .ph__label {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    color: rgba(250, 249, 246, 0.72);
+    padding: 0.5rem 0.9rem;
+    border: 1px solid rgba(250, 249, 246, 0.18);
+    border-radius: 999px;
+    backdrop-filter: blur(2px);
+  }
+  .ph__label :global(svg) {
+    width: 1rem;
+    height: 1rem;
+  }
+  /* cadres d'angle — signature « plan technique » */
+  .ph__bracket {
+    position: absolute;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-color: rgba(250, 249, 246, 0.4);
+    z-index: 1;
+  }
+  .ph__bracket--tl {
+    top: 1rem;
+    left: 1rem;
+    border-top: 1.5px solid;
+    border-left: 1.5px solid;
+  }
+  .ph__bracket--br {
+    bottom: 1rem;
+    right: 1rem;
+    border-bottom: 1.5px solid;
+    border-right: 1.5px solid;
+  }
+</style>

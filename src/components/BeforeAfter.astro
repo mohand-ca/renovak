@@ -1,0 +1,184 @@
+---
+import { useTranslations, route, type Lang } from '../i18n/utils';
+import Placeholder from './Placeholder.astro';
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const thumbs: { v: 1 | 2 | 3 | 4 | 5 | 6; label: string }[] = [
+  { v: 2, label: lang === 'fr' ? 'Salle de bain' : 'Bathroom' },
+  { v: 3, label: lang === 'fr' ? 'Sous-sol' : 'Basement' },
+  { v: 5, label: lang === 'fr' ? 'Agrandissement' : 'Addition' },
+];
+---
+
+<section id="realisations" class="section ba-section">
+  <div class="u-container">
+    <div class="section-head reveal">
+      <p class="eyebrow">{t('gallery.eyebrow')}</p>
+      <h2 class="section-title">{t('gallery.title')}</h2>
+      <p class="section-sub">{t('gallery.subtitle')}</p>
+    </div>
+
+    <div class="ba reveal" data-ba>
+      <div class="ba__img ba__img--after">
+        <Placeholder variant={6} ratio="16/9" label={t('gallery.after')} icon="sparkles" />
+      </div>
+      <div class="ba__img ba__img--before" data-ba-before>
+        <Placeholder variant={4} ratio="16/9" label={t('gallery.before')} icon="image" />
+      </div>
+
+      <div class="ba__handle" data-ba-handle>
+        <span class="ba__line"></span>
+        <span class="ba__grip"><Icon name="lucide:move-horizontal" /></span>
+      </div>
+
+      <span class="ba__tag ba__tag--before">{t('gallery.before')}</span>
+      <span class="ba__tag ba__tag--after">{t('gallery.after')}</span>
+
+      <input
+        type="range"
+        min="0"
+        max="100"
+        value="50"
+        class="ba__range"
+        aria-label={lang === 'fr' ? 'Comparer avant et après' : 'Compare before and after'}
+        data-ba-range
+      />
+    </div>
+
+    <div class="ba-thumbs">
+      {
+        thumbs.map((th, i) => (
+          <figure class="ba-thumb reveal" data-delay={i * 70}>
+            <Placeholder variant={th.v} ratio="4/3" label={th.label} icon="camera" />
+          </figure>
+        ))
+      }
+    </div>
+
+    <div class="ba-cta reveal">
+      <a href={route('realisations', lang)} class="btn btn-ghost">
+        {t('gallery.cta')} <Icon name="lucide:arrow-right" />
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('[data-ba]').forEach((root) => {
+    const before = root.querySelector('[data-ba-before]') as HTMLElement;
+    const handle = root.querySelector('[data-ba-handle]') as HTMLElement;
+    const range = root.querySelector('[data-ba-range]') as HTMLInputElement;
+    if (!before || !handle || !range) return;
+    const set = (pos: number) => {
+      const p = Math.max(0, Math.min(100, pos));
+      before.style.clipPath = `inset(0 ${100 - p}% 0 0)`;
+      handle.style.left = `${p}%`;
+    };
+    set(50);
+    range.addEventListener('input', () => set(Number(range.value)));
+  });
+</script>
+
+<style>
+  .ba-section { background: var(--color-paper-dim); }
+
+  .ba {
+    position: relative;
+    border-radius: var(--radius-2xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-lift);
+    user-select: none;
+    isolation: isolate;
+  }
+  .ba__img { position: relative; }
+  .ba__img :global(.ph) { border-radius: 0; }
+  .ba__img--after { position: relative; }
+  .ba__img--before {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 50% 0 0);
+  }
+
+  .ba__handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    transform: translateX(-50%);
+    z-index: 3;
+    pointer-events: none;
+  }
+  .ba__line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    transform: translateX(-50%);
+    background: var(--color-paper);
+    box-shadow: 0 0 0 1px rgba(12, 33, 48, 0.1);
+  }
+  .ba__grip {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 2.75rem;
+    height: 2.75rem;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    box-shadow: var(--shadow-lift);
+  }
+  .ba__grip :global(svg) { width: 1.25rem; height: 1.25rem; }
+
+  .ba__tag {
+    position: absolute;
+    top: 1rem;
+    z-index: 2;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: color-mix(in srgb, var(--color-ink) 72%, transparent);
+    color: var(--color-paper);
+    backdrop-filter: blur(4px);
+  }
+  .ba__tag--before { left: 1rem; }
+  .ba__tag--after { right: 1rem; }
+
+  .ba__range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    z-index: 4;
+  }
+
+  .ba-thumbs {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+  }
+  @media (min-width: 640px) { .ba-thumbs { grid-template-columns: repeat(3, 1fr); } }
+  .ba-thumb { margin: 0; transition: transform 0.3s var(--ease-out-soft); }
+  .ba-thumb:hover { transform: translateY(-4px); }
+
+  .ba-cta { margin-top: 2.5rem; text-align: center; }
+  .ba-cta :global(svg) { width: 1.1rem; height: 1.1rem; }
+</style>

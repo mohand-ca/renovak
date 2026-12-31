@@ -1,0 +1,84 @@
+---
+import { useTranslations, localize, type Lang } from '../i18n/utils';
+import { getCollection } from 'astro:content';
+import { Icon } from 'astro-icon/components';
+import PageHeader from './PageHeader.astro';
+import CtaBand from './CtaBand.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const avis = await getCollection('avis');
+---
+
+<PageHeader
+  lang={lang}
+  eyebrow={t('pages.avis.eyebrow')}
+  title={t('pages.avis.title')}
+  subtitle={t('pages.avis.subtitle')}
+  breadcrumb={[{ label: t('nav.avis') }]}
+/>
+
+<section class="section">
+  <div class="u-container">
+    <div class="avis-grid">
+      {
+        avis.map((a, i) => (
+          <figure class="avis-card reveal" data-delay={(i % 3) * 70}>
+            <div class="avis-card__stars" aria-hidden="true">
+              {Array.from({ length: a.data.rating }).map(() => <Icon name="lucide:star" />)}
+            </div>
+            <blockquote>{localize(a.data.quote, lang)}</blockquote>
+            <figcaption>
+              <span class="avis-card__avatar" aria-hidden="true">{a.data.name.charAt(0)}</span>
+              <span>
+                <strong>{a.data.name}</strong>
+                <span class="avis-card__loc">{a.data.location}</span>
+              </span>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<CtaBand lang={lang} />
+
+<style>
+  .avis-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  @media (min-width: 680px) { .avis-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .avis-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .avis-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-xl);
+    padding: 1.75rem;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+  }
+  .avis-card__stars { display: inline-flex; gap: 2px; color: #e0a63c; margin-bottom: 1rem; }
+  .avis-card__stars :global(svg) { width: 1rem; height: 1rem; fill: currentColor; }
+  .avis-card blockquote {
+    margin: 0 0 1.5rem;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--color-charcoal);
+  }
+  .avis-card figcaption { display: flex; align-items: center; gap: 0.75rem; margin-top: auto; }
+  .avis-card__avatar {
+    display: grid; place-items: center; width: 2.5rem; height: 2.5rem;
+    border-radius: 999px; background: var(--color-ink); color: var(--color-paper);
+    font-family: var(--font-display); font-weight: 600;
+  }
+  .avis-card figcaption strong { display: block; font-family: var(--font-display); color: var(--color-ink); font-size: 0.975rem; }
+  .avis-card__loc { font-size: 0.85rem; color: var(--color-muted); }
+</style>

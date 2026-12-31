@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AvisPage from '../components/AvisPage.astro';
+import { useTranslations } from '../i18n/utils';
+import { site } from '../config/site';
+const lang = 'fr';
+const t = useTranslations(lang);
+---
+
+<BaseLayout lang={lang} title={`${t('nav.avis')} — ${site.name}`} description={t('pages.avis.subtitle')}>
+  <AvisPage lang={lang} />
+</BaseLayout>

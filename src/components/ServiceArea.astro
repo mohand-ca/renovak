@@ -1,0 +1,124 @@
+---
+import { useTranslations, type Lang } from '../i18n/utils';
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const cities = t('area.cities', true) as string[];
+---
+
+<section class="section area">
+  <div class="u-container area__grid">
+    <div class="area__content reveal">
+      <p class="eyebrow">{t('area.eyebrow')}</p>
+      <h2 class="section-title">{t('area.title')}</h2>
+      <p class="section-sub">{t('area.subtitle')}</p>
+      <ul class="area__cities">
+        {
+          cities.map((c) => (
+            <li class="area__city">
+              <Icon name="lucide:map-pin" />
+              {c}
+            </li>
+          ))
+        }
+      </ul>
+      <p class="area__note">{t('area.note')}</p>
+    </div>
+
+    <div class="area__map reveal" data-delay="120">
+      <iframe
+        class="area__map-frame"
+        title={lang === 'fr' ? 'Carte du Grand Montréal' : 'Map of Greater Montreal'}
+        src="https://www.openstreetmap.org/export/embed.html?bbox=-74.05%2C45.35%2C-73.30%2C45.75&layer=mapnik"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <span class="area__map-label">
+        <Icon name="lucide:map-pin" /> Grand Montréal
+      </span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .area__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .area__grid { grid-template-columns: 1fr 1fr; gap: 4rem; }
+  }
+
+  .area__content .section-title { margin-top: 1rem; }
+  .area__cities {
+    list-style: none;
+    margin: 1.75rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+  .area__city {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    color: var(--color-ink);
+    box-shadow: var(--shadow-soft);
+  }
+  .area__city :global(svg) { width: 1rem; height: 1rem; color: var(--color-sage-600); }
+  .area__note {
+    margin-top: 1.5rem;
+    font-size: 0.95rem;
+    color: var(--color-muted);
+  }
+
+  .area__map {
+    position: relative;
+    aspect-ratio: 4/3;
+    border-radius: var(--radius-2xl);
+    border: 1px solid var(--color-line);
+    box-shadow: var(--shadow-lift);
+    overflow: hidden;
+    background: var(--color-paper-dim);
+  }
+  .area__map-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    /* léger accord chromatique avec la palette (chaleur) sans dénaturer la carte */
+    filter: saturate(0.92) contrast(1.02);
+  }
+  .area__map-label {
+    position: absolute;
+    bottom: 1rem;
+    left: 1rem;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 0.9rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-ink) 88%, transparent);
+    color: var(--color-paper);
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    box-shadow: var(--shadow-soft);
+    backdrop-filter: blur(2px);
+    pointer-events: none;
+  }
+  .area__map-label :global(svg) { width: 1rem; height: 1rem; color: var(--color-sage); }
+</style>

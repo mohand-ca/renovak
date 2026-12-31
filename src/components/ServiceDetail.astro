@@ -1,0 +1,169 @@
+---
+import { useTranslations, localize, localizedPath, type Lang } from '../i18n/utils';
+import { Icon } from 'astro-icon/components';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { site } from '../config/site';
+import PageHeader from './PageHeader.astro';
+import Placeholder from './Placeholder.astro';
+import CtaBand from './CtaBand.astro';
+
+interface Props {
+  lang: Lang;
+  service: CollectionEntry<'services'>;
+}
+const { lang, service } = Astro.props;
+const t = useTranslations(lang);
+const { data } = service;
+
+const others = (await getCollection('services'))
+  .filter((s) => s.id !== service.id)
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3);
+
+const variantByIcon: Record<string, number> = {
+  utensils: 1, 'shower-head': 2, layers: 3, maximize: 5, house: 4, 'building-2': 6,
+};
+---
+
+<PageHeader
+  lang={lang}
+  eyebrow={t('services.eyebrow')}
+  title={localize(data.title, lang)}
+  subtitle={localize(data.summary, lang)}
+  breadcrumb={[
+    { label: t('nav.services'), href: localizedPath('/services', lang) },
+    { label: localize(data.title, lang) },
+  ]}
+/>
+
+<section class="section">
+  <div class="u-container detail">
+    <div class="detail__main">
+      <Placeholder
+        variant={(variantByIcon[data.icon] ?? 1) as 1 | 2 | 3 | 4 | 5 | 6}
+        ratio="16/9"
+        label={localize(data.title, lang)}
+        icon="hard-hat"
+      />
+      <p class="detail__desc">{localize(data.description, lang)}</p>
+
+      {
+        data.features.length > 0 && (
+          <div class="detail__features">
+            <h2 class="detail__features-title">{t('pages.service.features_title')}</h2>
+            <ul>
+              {data.features.map((f) => (
+                <li><Icon name="lucide:check" /> {localize(f, lang)}</li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+    </div>
+
+    <aside class="detail__aside">
+      <div class="detail__card">
+        <h3>{t('cta.title')}</h3>
+        <p>{t('cta.subtitle')}</p>
+        <a href={localizedPath('/contact', lang)} class="btn btn-accent detail__card-btn">
+          {t('cta.button')} <Icon name="lucide:arrow-right" />
+        </a>
+        <a href={site.phone.href} class="detail__card-phone">
+          <Icon name="lucide:phone" /> {site.phone.display}
+        </a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section section--tight others">
+  <div class="u-container">
+    <h2 class="others__title">{t('pages.service.other_title')}</h2>
+    <div class="others__grid">
+      {
+        others.map((svc) => (
+          <a href={localizedPath(`/services/${svc.id}`, lang)} class="others__card">
+            <span class="others__icon"><Icon name={`lucide:${svc.data.icon}`} /></span>
+            <span>
+              <strong>{localize(svc.data.title, lang)}</strong>
+              <span class="others__sum">{localize(svc.data.summary, lang)}</span>
+            </span>
+            <Icon name="lucide:arrow-up-right" class="others__arrow" />
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<CtaBand lang={lang} />
+
+<style>
+  .detail {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  @media (min-width: 1000px) { .detail { grid-template-columns: 1.7fr 1fr; gap: 3.5rem; align-items: start; } }
+
+  .detail__desc {
+    margin-top: 2rem;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: var(--color-charcoal);
+  }
+  .detail__features { margin-top: 2.25rem; }
+  .detail__features-title { font-size: 1.4rem; margin-bottom: 1rem; }
+  .detail__features ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+  @media (min-width: 560px) { .detail__features ul { grid-template-columns: repeat(2, 1fr); } }
+  .detail__features li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1rem;
+  }
+  .detail__features :global(svg) {
+    width: 1.2rem; height: 1.2rem; flex-shrink: 0;
+    color: var(--color-sage-600);
+  }
+
+  .detail__aside { position: relative; }
+  @media (min-width: 1000px) { .detail__aside { position: sticky; top: 6.5rem; } }
+  .detail__card {
+    background: linear-gradient(160deg, var(--color-ink-800), var(--color-ink-950));
+    color: var(--color-paper);
+    border-radius: var(--radius-xl);
+    padding: 2rem;
+    box-shadow: var(--shadow-lift);
+  }
+  .detail__card h3 { color: var(--color-paper); font-size: 1.4rem; }
+  .detail__card p { margin-top: 0.6rem; color: color-mix(in srgb, var(--color-paper) 72%, transparent); }
+  .detail__card-btn { width: 100%; margin-top: 1.5rem; }
+  .detail__card-btn :global(svg) { width: 1.1rem; height: 1.1rem; }
+  .detail__card-phone {
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    margin-top: 1rem; font-family: var(--font-display); color: var(--color-paper);
+  }
+  .detail__card-phone :global(svg) { width: 1.1rem; height: 1.1rem; color: var(--color-sage); }
+
+  .others { background: var(--color-paper-dim); }
+  .others__title { font-size: 1.6rem; margin-bottom: 1.5rem; }
+  .others__grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+  @media (min-width: 768px) { .others__grid { grid-template-columns: repeat(3, 1fr); } }
+  .others__card {
+    display: flex; align-items: center; gap: 0.9rem;
+    background: var(--color-surface); border: 1px solid var(--color-line);
+    border-radius: var(--radius-xl); padding: 1.25rem; color: inherit; text-decoration: none;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.25s var(--ease-out-soft), border-color 0.25s ease;
+  }
+  .others__card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--color-sage) 40%, var(--color-line)); }
+  .others__icon {
+    display: grid; place-items: center; width: 2.6rem; height: 2.6rem; flex-shrink: 0;
+    border-radius: 0.7rem; background: var(--color-sage-100); color: var(--color-sage-600);
+  }
+  .others__icon :global(svg) { width: 1.3rem; height: 1.3rem; }
+  .others__card strong { display: block; font-family: var(--font-display); color: var(--color-ink); }
+  .others__sum { font-size: 0.85rem; color: var(--color-muted); }
+  .others__arrow { width: 1.1rem; height: 1.1rem; margin-left: auto; color: var(--color-sage-600); flex-shrink: 0; }
+</style>

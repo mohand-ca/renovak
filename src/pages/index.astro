@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ServicesGrid from '../components/ServicesGrid.astro';
+import WhyUs from '../components/WhyUs.astro';
+import TrustBadges from '../components/TrustBadges.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
+import Stats from '../components/Stats.astro';
+import Testimonials from '../components/Testimonials.astro';
+import Process from '../components/Process.astro';
+import ServiceArea from '../components/ServiceArea.astro';
+import FAQ from '../components/FAQ.astro';
+import CTASection from '../components/CTASection.astro';
+
+const lang = 'fr';
+---
+
+<BaseLayout lang={lang}>
+  <Hero lang={lang} />
+  <TrustBadges lang={lang} />
+  <ServicesGrid lang={lang} />
+  <WhyUs lang={lang} />
+  <BeforeAfter lang={lang} />
+  <Stats lang={lang} />
+  <Testimonials lang={lang} />
+  <Process lang={lang} />
+  <ServiceArea lang={lang} />
+  <FAQ lang={lang} />
+  <CTASection lang={lang} />
+</BaseLayout>

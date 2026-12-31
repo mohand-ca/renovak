@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RealisationsIndex from '../../components/RealisationsIndex.astro';
+import { useTranslations } from '../../i18n/utils';
+import { site } from '../../config/site';
+const lang = 'fr';
+const t = useTranslations(lang);
+---
+
+<BaseLayout lang={lang} title={`${t('nav.realisations')} — ${site.name}`} description={t('pages.realisations.subtitle')}>
+  <RealisationsIndex lang={lang} />
+</BaseLayout>

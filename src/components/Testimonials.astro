@@ -1,0 +1,122 @@
+---
+import { useTranslations, route, type Lang } from '../i18n/utils';
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const items = t('testimonials.items', true) as { quote: string; name: string; location: string }[];
+---
+
+<section class="section testimonials">
+  <div class="u-container">
+    <div class="section-head reveal">
+      <p class="eyebrow">{t('testimonials.eyebrow')}</p>
+      <h2 class="section-title">{t('testimonials.title')}</h2>
+    </div>
+
+    <div class="testi-grid">
+      {
+        items.map((item, i) => (
+          <figure class="testi-card reveal" data-delay={i * 80}>
+            <Icon name="lucide:quote" class="testi-card__quote" />
+            <div class="testi-card__stars" aria-hidden="true">
+              {Array.from({ length: 5 }).map(() => <Icon name="lucide:star" />)}
+            </div>
+            <blockquote class="testi-card__text">{item.quote}</blockquote>
+            <figcaption class="testi-card__author">
+              <span class="testi-card__avatar" aria-hidden="true">
+                {item.name.charAt(0)}
+              </span>
+              <span>
+                <strong>{item.name}</strong>
+                <span class="testi-card__loc">{item.location}</span>
+              </span>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+
+    <div class="testi-cta reveal">
+      <a href={route('avis', lang)} class="btn btn-ghost">
+        {lang === 'fr' ? 'Voir tous les avis' : 'See all reviews'} <Icon name="lucide:arrow-right" />
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .testi-cta { margin-top: 2.5rem; text-align: center; }
+  .testi-cta :global(svg) { width: 1.1rem; height: 1.1rem; }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  @media (min-width: 768px) { .testi-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .testi-card {
+    position: relative;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-xl);
+    padding: 2rem 1.75rem 1.75rem;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .testi-card__quote {
+    width: 2.5rem;
+    height: 2.5rem;
+    color: var(--color-sage-100);
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+  }
+  .testi-card__stars {
+    display: inline-flex;
+    gap: 2px;
+    color: #e0a63c;
+    margin-bottom: 1rem;
+  }
+  .testi-card__stars :global(svg) { width: 1rem; height: 1rem; fill: currentColor; }
+  .testi-card__text {
+    margin: 0 0 1.5rem;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--color-charcoal);
+  }
+  .testi-card__author {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: auto;
+  }
+  .testi-card__avatar {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 999px;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+  .testi-card__author strong {
+    display: block;
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    font-size: 0.975rem;
+  }
+  .testi-card__loc {
+    font-size: 0.85rem;
+    color: var(--color-muted);
+  }
+</style>

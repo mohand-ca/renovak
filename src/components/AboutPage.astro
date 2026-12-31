@@ -1,0 +1,88 @@
+---
+import { useTranslations, type Lang } from '../i18n/utils';
+import { Icon } from 'astro-icon/components';
+import PageHeader from './PageHeader.astro';
+import Placeholder from './Placeholder.astro';
+import Stats from './Stats.astro';
+import CtaBand from './CtaBand.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const values = t('why.points', true) as { title: string; desc: string }[];
+const icons = ['badge-dollar-sign', 'calendar-check', 'user-round-check', 'shield-check'];
+---
+
+<PageHeader
+  lang={lang}
+  eyebrow={t('pages.about.eyebrow')}
+  title={t('pages.about.title')}
+  subtitle={t('pages.about.subtitle')}
+  breadcrumb={[{ label: t('nav.about') }]}
+/>
+
+<section class="section">
+  <div class="u-container about__intro">
+    <div class="about__text">
+      <p>{t('pages.about.body1')}</p>
+      <p>{t('pages.about.body2')}</p>
+    </div>
+    <div class="about__media">
+      <Placeholder variant={4} ratio="4/5" label={lang === 'fr' ? 'Notre équipe' : 'Our team'} icon="users" />
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight about__values">
+  <div class="u-container">
+    <h2 class="about__values-title">{t('pages.about.values_title')}</h2>
+    <div class="about__values-grid">
+      {
+        values.map((v, i) => (
+          <article class="about__value">
+            <span class="about__value-icon"><Icon name={`lucide:${icons[i] ?? 'check'}`} /></span>
+            <h3>{v.title}</h3>
+            <p>{v.desc}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<Stats lang={lang} />
+<CtaBand lang={lang} />
+
+<style>
+  .about__intro {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  @media (min-width: 900px) { .about__intro { grid-template-columns: 1.3fr 1fr; gap: 3.5rem; } }
+  .about__text p { font-size: 1.15rem; line-height: 1.7; color: var(--color-charcoal); }
+  .about__text p + p { margin-top: 1.25rem; }
+
+  .about__values { background: var(--color-paper-dim); }
+  .about__values-title { font-size: 1.8rem; margin-bottom: 2rem; }
+  .about__values-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+  @media (min-width: 640px) { .about__values-grid { grid-template-columns: repeat(2, 1fr); } }
+  .about__value {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-xl);
+    padding: 1.75rem;
+    box-shadow: var(--shadow-soft);
+  }
+  .about__value-icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 3rem; height: 3rem; border-radius: 0.8rem;
+    background: var(--color-sage-100); color: var(--color-sage-600); margin-bottom: 1rem;
+  }
+  .about__value-icon :global(svg) { width: 1.4rem; height: 1.4rem; }
+  .about__value h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+  .about__value p { color: var(--color-muted); line-height: 1.6; }
+</style>

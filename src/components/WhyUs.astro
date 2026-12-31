@@ -1,0 +1,113 @@
+---
+import { useTranslations, type Lang } from '../i18n/utils';
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const points = t('why.points', true) as { title: string; desc: string }[];
+const icons = ['badge-dollar-sign', 'calendar-check', 'user-round-check', 'shield-check'];
+---
+
+<section id="about" class="whyus grain">
+  <div class="whyus__glow" aria-hidden="true"></div>
+  <div class="u-container">
+    <div class="whyus__head reveal">
+      <p class="eyebrow whyus__eyebrow">{t('why.eyebrow')}</p>
+      <h2 class="section-title whyus__title">{t('why.title')}</h2>
+      <p class="whyus__sub">{t('why.subtitle')}</p>
+    </div>
+
+    <div class="whyus__grid">
+      {
+        points.map((p, i) => (
+          <article class="whyus__card reveal" data-delay={i * 80}>
+            <span class="whyus__icon">
+              <Icon name={`lucide:${icons[i] ?? 'check'}`} />
+            </span>
+            <h3 class="whyus__card-title">{p.title}</h3>
+            <p class="whyus__card-desc">{p.desc}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .whyus {
+    position: relative;
+    background: linear-gradient(165deg, var(--color-ink-800), var(--color-ink-950));
+    color: var(--color-paper);
+    padding-block: 6rem;
+    overflow: hidden;
+  }
+  @media (min-width: 768px) { .whyus { padding-block: 8rem; } }
+
+  .whyus__glow {
+    position: absolute;
+    bottom: -30%;
+    left: 10%;
+    width: 50rem;
+    height: 50rem;
+    background: radial-gradient(circle, rgba(110, 140, 123, 0.18), transparent 60%);
+    pointer-events: none;
+  }
+
+  .whyus__head { max-width: 46rem; margin-bottom: 3.5rem; }
+  .whyus__eyebrow { color: color-mix(in srgb, var(--color-sage) 70%, white); }
+  .whyus__title { color: var(--color-paper); margin-top: 1rem; }
+  .whyus__sub {
+    margin-top: 1rem;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: color-mix(in srgb, var(--color-paper) 70%, transparent);
+  }
+
+  .whyus__grid {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 640px) { .whyus__grid { grid-template-columns: repeat(2, 1fr); } }
+
+  .whyus__card {
+    position: relative;
+    padding: 1.75rem;
+    border-radius: var(--radius-xl);
+    background: color-mix(in srgb, white 5%, transparent);
+    /* highlight interne en haut (profondeur sur fond foncé) */
+    border: 1px solid color-mix(in srgb, white 9%, transparent);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, white 14%, transparent);
+    transition: background-color 0.3s ease, transform 0.3s var(--ease-out-soft);
+  }
+  .whyus__card:hover {
+    background: color-mix(in srgb, white 8%, transparent);
+    transform: translateY(-4px);
+  }
+  .whyus__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.8rem;
+    background: color-mix(in srgb, var(--color-sage) 24%, transparent);
+    color: color-mix(in srgb, var(--color-sage) 60%, white);
+    margin-bottom: 1.1rem;
+  }
+  .whyus__icon :global(svg) { width: 1.4rem; height: 1.4rem; }
+  .whyus__card-title {
+    color: var(--color-paper);
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+  }
+  .whyus__card-desc {
+    color: color-mix(in srgb, var(--color-paper) 68%, transparent);
+    line-height: 1.6;
+    font-size: 0.975rem;
+  }
+</style>

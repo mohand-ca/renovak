@@ -1,0 +1,57 @@
+[
+  {
+    "id": "marie-claude",
+    "quote": {
+      "fr": "Équipe propre, ponctuelle et à l'écoute. Notre cuisine a été livrée exactement comme promis, au jour près.",
+      "en": "Clean, punctual team that actually listened. Our kitchen was delivered exactly as promised, to the day."
+    },
+    "name": "Marie-Claude L.",
+    "location": "Rosemont",
+    "rating": 5,
+    "featured": true
+  },
+  {
+    "id": "david-t",
+    "quote": {
+      "fr": "Le prix fixe nous a rassurés dès le départ. Aucun extra surprise, communication impeccable tout le long.",
+      "en": "The fixed price put us at ease from the start. No surprise extras, flawless communication throughout."
+    },
+    "name": "David T.",
+    "location": "Laval",
+    "rating": 5,
+    "featured": true
+  },
+  {
+    "id": "sophie-marc",
+    "quote": {
+      "fr": "Agrandissement majeur mené de main de maître. On recommande {siteName} sans hésiter.",
+      "en": "A major addition handled masterfully. We recommend {siteName} without hesitation."
+    },
+    "name": "Sophie & Marc",
+    "location": "Longueuil",
+    "rating": 5,
+    "featured": true
+  },
+  {
+    "id": "nathalie-b",
+    "quote": {
+      "fr": "Sous-sol transformé en véritable espace de vie. Travail soigné et échéancier respecté.",
+      "en": "Our basement became a real living space. Careful work and the schedule was respected."
+    },
+    "name": "Nathalie B.",
+    "location": "Rive-Nord",
+    "rating": 5,
+    "featured": false
+  },
+  {
+    "id": "carlos-m",
+    "quote": {
+      "fr": "Rénovation de notre local commercial sans interrompre nos activités. Très professionnel.",
+      "en": "Renovated our commercial space without interrupting operations. Very professional."
+    },
+    "name": "Carlos M.",
+    "location": "Montréal",
+    "rating": 5,
+    "featured": false
+  }
+]

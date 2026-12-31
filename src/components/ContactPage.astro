@@ -1,0 +1,150 @@
+---
+import { useTranslations, type Lang } from '../i18n/utils';
+import { site } from '../config/site';
+import { Icon } from 'astro-icon/components';
+import PageHeader from './PageHeader.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<PageHeader
+  lang={lang}
+  eyebrow={t('pages.contact.eyebrow')}
+  title={t('pages.contact.title')}
+  subtitle={t('pages.contact.subtitle')}
+  breadcrumb={[{ label: t('nav.contact') }]}
+/>
+
+<section class="section">
+  <div class="u-container contact">
+    <div class="contact__info">
+      <h2 class="contact__h2">{t('pages.contact.info_title')}</h2>
+      <ul class="contact__list">
+        <li>
+          <span class="contact__ico"><Icon name="lucide:phone" /></span>
+          <a href={site.phone.href}>{site.phone.display}</a>
+        </li>
+        <li>
+          <span class="contact__ico"><Icon name="lucide:mail" /></span>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </li>
+        <li>
+          <span class="contact__ico"><Icon name="lucide:map-pin" /></span>
+          <span>{site.address.city}, {site.address.province}</span>
+        </li>
+        <li>
+          <span class="contact__ico"><Icon name="lucide:shield" /></span>
+          <span>{t('footer.rbq')} {site.rbq}</span>
+        </li>
+      </ul>
+
+      <div class="contact__hours">
+        <h3>{t('footer.hours_title')}</h3>
+        <p><span>{t('footer.weekdays')}</span><span>{site.hours.weekdays}</span></p>
+        <p><span>{t('footer.saturday')}</span><span>{site.hours.saturday}</span></p>
+        <p><span>{t('footer.sunday')}</span><span>{t('footer.closed')}</span></p>
+      </div>
+    </div>
+
+    <form class="contact__form" novalidate>
+      <h2 class="contact__h2">{t('pages.contact.form_title')}</h2>
+      <div class="contact__field">
+        <label for="c-name">{t('cta.name')}</label>
+        <input id="c-name" name="name" type="text" autocomplete="name" required />
+      </div>
+      <div class="contact__row">
+        <div class="contact__field">
+          <label for="c-phone">{t('cta.phone')}</label>
+          <input id="c-phone" name="phone" type="tel" autocomplete="tel" required />
+        </div>
+        <div class="contact__field">
+          <label for="c-email">{t('cta.email')}</label>
+          <input id="c-email" name="email" type="email" autocomplete="email" />
+        </div>
+      </div>
+      <div class="contact__field">
+        <label for="c-project">{t('cta.project')}</label>
+        <textarea id="c-project" name="project" rows="5"></textarea>
+      </div>
+      <button type="submit" class="btn btn-accent contact__submit">
+        {t('cta.send')} <Icon name="lucide:arrow-right" />
+      </button>
+      <p class="contact__note">{t('cta.placeholder_note')}</p>
+    </form>
+  </div>
+</section>
+
+<section class="contact__map-wrap">
+  <iframe
+    class="contact__map"
+    title={lang === 'fr' ? 'Carte du Grand Montréal' : 'Map of Greater Montreal'}
+    src="https://www.openstreetmap.org/export/embed.html?bbox=-74.05%2C45.35%2C-73.30%2C45.75&layer=mapnik"
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"></iframe>
+</section>
+
+<style>
+  .contact {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  @media (min-width: 900px) { .contact { grid-template-columns: 0.85fr 1.15fr; gap: 3.5rem; align-items: start; } }
+
+  .contact__h2 { font-size: 1.5rem; margin-bottom: 1.25rem; }
+
+  .contact__list { list-style: none; margin: 0 0 2rem; padding: 0; display: grid; gap: 1rem; }
+  .contact__list li { display: flex; align-items: center; gap: 0.85rem; font-size: 1.05rem; }
+  .contact__list a { color: var(--color-ink); }
+  .contact__list a:hover { color: var(--color-sage-600); }
+  .contact__ico {
+    display: grid; place-items: center; width: 2.6rem; height: 2.6rem; flex-shrink: 0;
+    border-radius: 0.7rem; background: var(--color-sage-100); color: var(--color-sage-600);
+  }
+  .contact__ico :global(svg) { width: 1.2rem; height: 1.2rem; }
+
+  .contact__hours h3 {
+    font-family: var(--font-display); font-size: 0.8rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.75rem;
+  }
+  .contact__hours p { display: flex; justify-content: space-between; gap: 2rem; max-width: 18rem; margin: 0.3rem 0; }
+  .contact__hours span:first-child { color: var(--color-muted); }
+
+  .contact__form {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-2xl);
+    padding: 2rem;
+    box-shadow: var(--shadow-soft);
+  }
+  @media (min-width: 480px) { .contact__form { padding: 2.5rem; } }
+  .contact__row { display: grid; grid-template-columns: 1fr; gap: 1.1rem; }
+  @media (min-width: 560px) { .contact__row { grid-template-columns: 1fr 1fr; } }
+  .contact__field { margin-bottom: 1.1rem; }
+  .contact__row .contact__field { margin-bottom: 0; }
+  .contact__field label {
+    display: block; font-family: var(--font-display); font-size: 0.8rem;
+    color: var(--color-muted); margin-bottom: 0.45rem;
+  }
+  .contact__field input, .contact__field textarea {
+    width: 100%; padding: 0.8rem 1rem; font: inherit;
+    background: var(--color-paper); border: 1px solid var(--color-line);
+    border-radius: 0.8rem; color: var(--color-charcoal);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .contact__field input:focus, .contact__field textarea:focus {
+    outline: none; border-color: var(--color-sage);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-sage) 22%, transparent);
+  }
+  .contact__field textarea { resize: vertical; }
+  .contact__submit { width: 100%; margin-top: 0.5rem; }
+  .contact__submit :global(svg) { width: 1.1rem; height: 1.1rem; }
+  .contact__note { margin-top: 0.85rem; text-align: center; font-size: 0.75rem; font-style: italic; color: var(--color-muted); }
+
+  .contact__map-wrap { height: 22rem; border-top: 1px solid var(--color-line); }
+  .contact__map { width: 100%; height: 100%; border: 0; filter: saturate(0.92) contrast(1.02); }
+</style>

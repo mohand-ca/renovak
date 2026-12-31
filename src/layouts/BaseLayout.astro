@@ -1,0 +1,116 @@
+---
+import '../styles/global.css';
+import { site } from '../config/site';
+import { useTranslations, type Lang } from '../i18n/utils';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  lang?: Lang;
+  title?: string;
+  description?: string;
+}
+const { lang = 'fr', title, description } = Astro.props;
+const t = useTranslations(lang);
+
+const pageTitle = title ?? t('meta.title');
+const pageDesc = description ?? t('meta.description');
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://renovak.ca');
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <script is:inline>
+      /* Active les animations seulement si JS tourne (sinon contenu visible). */
+      document.documentElement.classList.add('js');
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDesc} />
+    <link rel="canonical" href={canonical} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDesc} />
+    <meta property="og:locale" content={lang === 'fr' ? 'fr_CA' : 'en_CA'} />
+    <meta property="og:site_name" content={site.name} />
+    <meta name="theme-color" content="#122e3f" />
+
+    <!-- Données structurées : entreprise locale -->
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'GeneralContractor',
+        name: site.name,
+        telephone: site.phone.href.replace('tel:', ''),
+        email: site.email,
+        url: site.url,
+        areaServed: 'Grand Montréal',
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: site.address.city,
+          addressRegion: site.address.province,
+          addressCountry: site.address.country,
+        },
+      })}
+    />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">{t('nav.skip')}</a>
+    <Header lang={lang} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+
+    <!-- Révélations à l'entrée (sécurisé reduced-motion) -->
+    <script>
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const els = document.querySelectorAll('.reveal');
+      if (prefersReduced || !('IntersectionObserver' in window)) {
+        els.forEach((el) => el.classList.add('is-in'));
+      } else {
+        // Révèle tout de suite ce qui est déjà visible (pas de flash above-the-fold).
+        const vh = window.innerHeight;
+        els.forEach((el) => {
+          if (el.getBoundingClientRect().top < vh * 0.9) el.classList.add('is-in');
+        });
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const el = entry.target as HTMLElement;
+                const delay = el.dataset.delay;
+                if (delay) el.style.transitionDelay = `${delay}ms`;
+                el.classList.add('is-in');
+                io.unobserve(el);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -10% 0px', threshold: 0.1 },
+        );
+        els.forEach((el) => io.observe(el));
+      }
+    </script>
+
+    <style>
+      .skip-link {
+        position: fixed;
+        top: 0.5rem;
+        left: 0.5rem;
+        z-index: 100;
+        padding: 0.6rem 1rem;
+        background: var(--color-ink);
+        color: var(--color-paper);
+        border-radius: 0.5rem;
+        transform: translateY(-150%);
+        transition: transform 0.2s ease;
+      }
+      .skip-link:focus { transform: translateY(0); }
+    </style>
+  </body>
+</html>

@@ -1,0 +1,308 @@
+---
+import { useTranslations, type Lang } from '../i18n/utils';
+import { stats } from '../config/site';
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+// Statistiques affichées dans la barre du hero (3 premières de la config).
+const heroStats = stats.slice(0, 3);
+---
+
+<section class="hero">
+  <!-- Fond immersif : 3 scènes qui se fondent + zoom lent (Ken Burns).
+       Remplacement futur : mettre une <img>/<Image> à la place de chaque .hero__scene. -->
+  <div class="hero__bg" aria-hidden="true">
+    <div class="hero__scene hero__scene--1 grain"></div>
+    <div class="hero__scene hero__scene--2 grain"></div>
+    <div class="hero__scene hero__scene--3 grain"></div>
+    <div class="hero__overlay"></div>
+  </div>
+
+  <div class="u-container hero__inner">
+    <div class="hero__content">
+      <p class="eyebrow eyebrow--center hero__eyebrow">{t('hero.eyebrow')}</p>
+      <h1 class="hero__title">
+        {t('hero.title_lead')} <span class="hero__emph">{t('hero.title_emph')}</span>
+      </h1>
+      <p class="hero__subtitle">{t('hero.subtitle')}</p>
+
+      <div class="hero__actions">
+        <a href="#contact" class="btn btn-accent hero__cta">
+          {t('hero.cta_primary')}
+          <Icon name="lucide:arrow-right" />
+        </a>
+        <a href="#realisations" class="hero__play">
+          <span class="hero__play-icon"><Icon name="lucide:play" /></span>
+          {t('hero.cta_secondary')}
+        </a>
+      </div>
+
+      <p class="hero__trust">
+        <Icon name="lucide:shield-check" />
+        {t('hero.trust')}
+      </p>
+    </div>
+
+    <!-- Barre de statistiques -->
+    <dl class="hero__stats">
+      {
+        heroStats.map((s) => (
+          <div class="hero__stat">
+            <dt class="hero__stat-value">{s.value}</dt>
+            <dd class="hero__stat-label">{t(`stats.${s.key}`)}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+
+  <a href="#services" class="hero__scroll" aria-label={lang === 'fr' ? 'Défiler' : 'Scroll'}>
+    <span class="hero__scroll-dot"></span>
+  </a>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: clamp(560px, 82vh, 860px);
+    display: flex;
+    align-items: stretch;
+    text-align: center;
+    overflow: hidden;
+    color: var(--color-paper);
+    isolation: isolate;
+  }
+
+  /* ── Fond ────────────────────────────────────────────────────────────── */
+  .hero__bg { position: absolute; inset: 0; z-index: -2; background: #1a4155; }
+  .hero__scene {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    will-change: transform, opacity;
+    animation: hero-cross 21s ease-in-out infinite, hero-kenburns 21s ease-in-out infinite;
+  }
+  /* 3 scènes : bleu-sarcelle profond et lumineux (pas noir), halos sauge/clay vifs */
+  .hero__scene--1 {
+    background:
+      radial-gradient(90% 80% at 75% 18%, rgba(214, 126, 94, 0.5), transparent 58%),
+      radial-gradient(70% 65% at 15% 88%, rgba(120, 155, 135, 0.45), transparent 68%),
+      linear-gradient(150deg, #2a5568 0%, #1a4155 100%);
+    animation-delay: 0s;
+  }
+  .hero__scene--2 {
+    background:
+      radial-gradient(85% 75% at 20% 22%, rgba(123, 160, 139, 0.5), transparent 60%),
+      radial-gradient(70% 60% at 85% 82%, rgba(214, 126, 94, 0.3), transparent 70%),
+      linear-gradient(150deg, #235066 0%, #163a4c 100%);
+    animation-delay: -7s;
+  }
+  .hero__scene--3 {
+    background:
+      radial-gradient(80% 70% at 55% 26%, rgba(123, 160, 139, 0.42), transparent 62%),
+      radial-gradient(62% 60% at 14% 72%, rgba(214, 126, 94, 0.3), transparent 68%),
+      linear-gradient(160deg, #295a70 0%, #184154 100%);
+    animation-delay: -14s;
+  }
+  /* Voile modéré pour la lisibilité du texte blanc (plus léger que l'original) */
+  .hero__overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(14, 42, 56, 0.28) 0%, rgba(14, 42, 56, 0.12) 45%, rgba(14, 42, 56, 0.6) 100%),
+      linear-gradient(90deg, rgba(14, 42, 56, 0.4) 0%, transparent 60%);
+  }
+
+  @keyframes hero-cross {
+    0%, 24% { opacity: 1; }
+    33%, 91% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  @keyframes hero-kenburns {
+    0% { transform: scale(1.04) translate(0, 0); }
+    50% { transform: scale(1.12) translate(-1.5%, -1%); }
+    100% { transform: scale(1.04) translate(0, 0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__scene { animation: none; }
+    .hero__scene--1 { opacity: 1; }
+  }
+
+  /* ── Contenu ─────────────────────────────────────────────────────────── */
+  .hero__inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding-top: 3rem;
+    padding-bottom: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero__content {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    max-width: 58rem;
+    margin-inline: auto;
+    padding-block: 2rem;
+  }
+
+  .hero__eyebrow {
+    justify-content: center;
+    color: color-mix(in srgb, var(--color-sage) 50%, white);
+    opacity: 0;
+    animation: hero-rise 0.8s var(--ease-out-soft) 0.1s forwards;
+  }
+  .hero__title {
+    margin-top: 1.25rem;
+    font-size: clamp(3rem, 1rem + 7.5vw, 6.4rem);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    color: #fff;
+    opacity: 0;
+    animation: hero-rise 0.9s var(--ease-out-soft) 0.2s forwards;
+  }
+  .hero__emph {
+    color: color-mix(in srgb, var(--color-sage) 60%, white);
+    font-style: normal;
+    font-weight: 600;
+    position: relative;
+  }
+  .hero__subtitle {
+    margin: 1.5rem auto 0;
+    max-width: 36rem;
+    font-size: clamp(1.05rem, 1rem + 0.4vw, 1.25rem);
+    line-height: 1.6;
+    color: color-mix(in srgb, var(--color-paper) 84%, transparent);
+    opacity: 0;
+    animation: hero-rise 0.9s var(--ease-out-soft) 0.35s forwards;
+  }
+  .hero__actions {
+    margin-top: 2.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    opacity: 0;
+    animation: hero-rise 0.9s var(--ease-out-soft) 0.5s forwards;
+  }
+  .hero__cta :global(svg) { width: 1.1rem; height: 1.1rem; }
+  .hero__play {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-family: var(--font-display);
+    font-weight: 500;
+    color: #fff;
+  }
+  .hero__play-icon {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, white 35%, transparent);
+    background: color-mix(in srgb, white 10%, transparent);
+    color: #fff;
+    transition: background-color 0.25s var(--ease-out-soft), color 0.25s var(--ease-out-soft), transform 0.25s var(--ease-out-soft);
+  }
+  .hero__play-icon :global(svg) { width: 1rem; height: 1rem; fill: currentColor; }
+  .hero__play:hover .hero__play-icon { background: var(--color-sage); color: #fff; transform: scale(1.08); }
+
+  .hero__trust {
+    margin-top: 2rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: color-mix(in srgb, var(--color-paper) 70%, transparent);
+    opacity: 0;
+    animation: hero-rise 0.9s var(--ease-out-soft) 0.65s forwards;
+  }
+  .hero__trust :global(svg) { width: 1.1rem; height: 1.1rem; color: var(--color-sage); }
+
+  @keyframes hero-rise {
+    from { opacity: 0; transform: translateY(26px); }
+    to { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__eyebrow, .hero__title, .hero__subtitle, .hero__actions, .hero__trust {
+      opacity: 1; animation: none;
+    }
+  }
+
+  /* ── Barre de stats ──────────────────────────────────────────────────── */
+  .hero__stats {
+    margin: 3.5rem auto 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid color-mix(in srgb, white 18%, transparent);
+    opacity: 0;
+    animation: hero-rise 0.9s var(--ease-out-soft) 0.8s forwards;
+  }
+  .hero__stat { min-width: 6rem; }
+  .hero__stat-value {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.8rem, 1.2rem + 2vw, 2.6rem);
+    line-height: 1;
+    color: #fff;
+  }
+  .hero__stat-label {
+    margin: 0.4rem 0 0;
+    font-size: 0.8rem;
+    color: color-mix(in srgb, var(--color-paper) 68%, transparent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__stats { opacity: 1; animation: none; }
+  }
+
+  /* ── Indicateur de défilement ────────────────────────────────────────── */
+  .hero__scroll {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+    width: 1.6rem;
+    height: 2.6rem;
+    border: 1.5px solid color-mix(in srgb, white 40%, transparent);
+    border-radius: 999px;
+    display: none;
+  }
+  .hero__scroll-dot {
+    position: absolute;
+    top: 0.45rem;
+    left: 50%;
+    width: 0.3rem;
+    height: 0.3rem;
+    margin-left: -0.15rem;
+    border-radius: 999px;
+    background: #fff;
+    animation: scroll-dot 1.8s var(--ease-out-soft) infinite;
+  }
+  @keyframes scroll-dot {
+    0% { transform: translateY(0); opacity: 1; }
+    70% { transform: translateY(1rem); opacity: 0; }
+    100% { opacity: 0; }
+  }
+  @media (min-width: 1024px) { .hero__scroll { display: block; } }
+  @media (prefers-reduced-motion: reduce) { .hero__scroll-dot { animation: none; } }
+
+  @media (min-width: 768px) {
+    .hero__inner { padding-top: 6.5rem; padding-bottom: 3rem; }
+  }
+</style>

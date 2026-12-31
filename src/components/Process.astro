@@ -1,0 +1,103 @@
+---
+import { useTranslations, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const steps = t('process.steps', true) as { title: string; desc: string }[];
+---
+
+<section id="process" class="section process">
+  <div class="u-container">
+    <div class="section-head process__head reveal">
+      <p class="eyebrow eyebrow--center">{t('process.eyebrow')}</p>
+      <h2 class="section-title">{t('process.title')}</h2>
+      <p class="section-sub">{t('process.subtitle')}</p>
+    </div>
+
+    <ol class="process__list">
+      {
+        steps.map((step, i) => (
+          <li class="process-step reveal" data-delay={i * 90}>
+            <span class="process-step__num">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="process-step__title">{step.title}</h3>
+            <p class="process-step__desc">{step.desc}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .process__head {
+    max-width: 42rem;
+    margin-inline: auto;
+    text-align: center;
+    margin-bottom: 3.5rem;
+  }
+  .process__head .eyebrow { justify-content: center; }
+
+  .process__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    counter-reset: step;
+  }
+  @media (min-width: 768px) {
+    .process__list { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  }
+
+  .process-step { position: relative; padding-top: 0.5rem; }
+  /* ligne de liaison entre étapes (desktop) */
+  @media (min-width: 768px) {
+    .process-step::before {
+      content: '';
+      position: absolute;
+      top: 1.6rem;
+      left: calc(3.2rem);
+      right: -1.5rem;
+      height: 2px;
+      background: repeating-linear-gradient(
+        to right,
+        var(--color-line) 0 8px,
+        transparent 8px 14px
+      );
+    }
+    .process-step:last-child::before { display: none; }
+  }
+
+  .process-step__num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 999px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    box-shadow: var(--shadow-soft);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--color-sage-600);
+    position: relative;
+    z-index: 1;
+    margin-bottom: 1.25rem;
+  }
+  .process-step__title {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+  }
+  .process-step__desc {
+    color: var(--color-muted);
+    line-height: 1.6;
+    font-size: 0.975rem;
+  }
+</style>

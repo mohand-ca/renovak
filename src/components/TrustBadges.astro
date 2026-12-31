@@ -1,0 +1,81 @@
+---
+import { useTranslations, type Lang } from '../i18n/utils';
+import { site } from '../config/site';
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section class="badges">
+  <div class="u-container badges__inner reveal">
+    <p class="badges__label">{t('badges.title')}</p>
+  </div>
+  <div class="marquee badges__marquee">
+    <ul class="marquee__track badges__list" aria-label={t('badges.title')}>
+      {
+        /* 6 copies = 2 moitiés identiques de 3, pour remplir toute largeur et boucler. */
+        Array.from({ length: 6 }).flatMap((_, copy) =>
+          site.badges.map((b) => (
+            <li class="badge-chip" aria-hidden={copy > 0 ? 'true' : undefined}>
+              <Icon name="lucide:badge-check" />
+              <span>{b}</span>
+            </li>
+          )),
+        )
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .badges {
+    border-block: 1px solid var(--color-line);
+    background: var(--color-paper-dim);
+  }
+  .badges__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    padding-top: 2.25rem;
+    text-align: center;
+  }
+  .badges__label {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .badges__marquee {
+    padding-block: 1.5rem 2.25rem;
+  }
+  .badges__list {
+    align-items: center;
+    gap: 1rem;
+    margin: 0;
+    padding-left: 0;
+    list-style: none;
+  }
+  .badge-chip {
+    display: inline-flex;
+    flex-shrink: 0;
+    white-space: nowrap;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 1rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--color-ink);
+    box-shadow: var(--shadow-soft);
+  }
+  .badge-chip :global(svg) { width: 1.05rem; height: 1.05rem; color: var(--color-sage-600); }
+</style>

@@ -1,0 +1,95 @@
+---
+import { useTranslations, localize, type Lang } from '../i18n/utils';
+import { getCollection } from 'astro:content';
+import PageHeader from './PageHeader.astro';
+import ProjectCard from './ProjectCard.astro';
+import CtaBand from './CtaBand.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const projects = (await getCollection('projets')).sort((a, b) => a.data.order - b.data.order);
+const categories = [...new Set(projects.map((p) => localize(p.data.category, lang)))];
+---
+
+<PageHeader
+  lang={lang}
+  eyebrow={t('pages.realisations.eyebrow')}
+  title={t('pages.realisations.title')}
+  subtitle={t('pages.realisations.subtitle')}
+  breadcrumb={[{ label: t('nav.realisations') }]}
+/>
+
+<section class="section">
+  <div class="u-container">
+    <div class="filters" data-filters>
+      <button class="filter is-active" data-filter="*">{t('pages.realisations.filter_all')}</button>
+      {categories.map((c) => <button class="filter" data-filter={c}>{c}</button>)}
+    </div>
+
+    <div class="proj-grid" data-grid>
+      {
+        projects.map((p) => (
+          <div class="proj-item" data-cat={localize(p.data.category, lang)}>
+            <ProjectCard lang={lang} project={p} />
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<CtaBand lang={lang} />
+
+<script>
+  const wrap = document.querySelector('[data-filters]');
+  const items = Array.from(document.querySelectorAll<HTMLElement>('.proj-item'));
+  wrap?.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest('[data-filter]') as HTMLElement | null;
+    if (!btn) return;
+    wrap.querySelectorAll('.filter').forEach((b) => b.classList.remove('is-active'));
+    btn.classList.add('is-active');
+    const f = btn.dataset.filter;
+    items.forEach((it) => {
+      const show = f === '*' || it.dataset.cat === f;
+      it.style.display = show ? '' : 'none';
+    });
+  });
+</script>
+
+<style>
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 2rem;
+  }
+  .filter {
+    padding: 0.55rem 1.1rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    color: var(--color-ink);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+  .filter:hover { border-color: var(--color-sage); }
+  .filter.is-active {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    border-color: var(--color-ink);
+  }
+
+  .proj-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  @media (min-width: 640px) { .proj-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .proj-grid { grid-template-columns: repeat(3, 1fr); } }
+</style>

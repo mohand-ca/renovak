@@ -1,0 +1,213 @@
+---
+import { useTranslations, type Lang } from '../i18n/utils';
+import { site } from '../config/site';
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section id="contact" class="cta grain">
+  <div class="cta__glow" aria-hidden="true"></div>
+  <div class="u-container cta__grid">
+    <div class="cta__content reveal">
+      <p class="eyebrow cta__eyebrow">{t('cta.eyebrow')}</p>
+      <h2 class="section-title cta__title">{t('cta.title')}</h2>
+      <p class="cta__sub">{t('cta.subtitle')}</p>
+
+      <a href={site.phone.href} class="cta__phone">
+        <span class="cta__phone-icon"><Icon name="lucide:phone" /></span>
+        <span>
+          <span class="cta__phone-label">{t('cta.or')}</span>
+          <strong>{site.phone.display}</strong>
+        </span>
+      </a>
+
+      <ul class="cta__points">
+        <li><Icon name="lucide:check" /> {t('hero.trust')}</li>
+      </ul>
+    </div>
+
+    <form class="cta__form reveal" data-delay="100" novalidate>
+      <div class="cta__field">
+        <label for="f-name">{t('cta.name')}</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required />
+      </div>
+      <div class="cta__row">
+        <div class="cta__field">
+          <label for="f-phone">{t('cta.phone')}</label>
+          <input id="f-phone" name="phone" type="tel" autocomplete="tel" required />
+        </div>
+        <div class="cta__field">
+          <label for="f-email">{t('cta.email')}</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" />
+        </div>
+      </div>
+      <div class="cta__field">
+        <label for="f-project">{t('cta.project')}</label>
+        <textarea id="f-project" name="project" rows="4"></textarea>
+      </div>
+      <button type="submit" class="btn btn-accent cta__submit">
+        {t('cta.send')}
+        <Icon name="lucide:arrow-right" />
+      </button>
+      <p class="cta__privacy">
+        <Icon name="lucide:lock" /> {t('cta.privacy')}
+      </p>
+      <p class="cta__demo-note">{t('cta.placeholder_note')}</p>
+    </form>
+  </div>
+</section>
+
+<style>
+  .cta {
+    position: relative;
+    background: linear-gradient(160deg, var(--color-ink-800), var(--color-ink-950));
+    color: var(--color-paper);
+    padding-block: 6rem;
+    overflow: hidden;
+  }
+  @media (min-width: 768px) { .cta { padding-block: 8rem; } }
+
+  .cta__glow {
+    position: absolute;
+    top: -20%;
+    right: 5%;
+    width: 45rem;
+    height: 45rem;
+    background: radial-gradient(circle, rgba(110, 140, 123, 0.2), transparent 60%);
+    pointer-events: none;
+  }
+
+  .cta__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .cta__grid { grid-template-columns: 1fr 1fr; gap: 4.5rem; }
+  }
+
+  .cta__eyebrow { color: color-mix(in srgb, var(--color-sage) 70%, white); }
+  .cta__title { color: var(--color-paper); margin-top: 1rem; }
+  .cta__sub {
+    margin-top: 1rem;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: color-mix(in srgb, var(--color-paper) 72%, transparent);
+    max-width: 30rem;
+  }
+
+  .cta__phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-top: 2rem;
+  }
+  .cta__phone-icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-sage) 26%, transparent);
+    color: color-mix(in srgb, var(--color-sage) 60%, white);
+  }
+  .cta__phone-icon :global(svg) { width: 1.3rem; height: 1.3rem; }
+  .cta__phone-label {
+    display: block;
+    font-size: 0.8rem;
+    color: color-mix(in srgb, var(--color-paper) 60%, transparent);
+  }
+  .cta__phone strong {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    color: var(--color-paper);
+  }
+
+  .cta__points {
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 0;
+  }
+  .cta__points li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: color-mix(in srgb, var(--color-paper) 72%, transparent);
+  }
+  .cta__points :global(svg) { width: 1.1rem; height: 1.1rem; color: var(--color-sage); }
+
+  .cta__form {
+    background: color-mix(in srgb, white 6%, transparent);
+    border: 1px solid color-mix(in srgb, white 12%, transparent);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, white 14%, transparent), var(--shadow-lift);
+    border-radius: var(--radius-2xl);
+    padding: 1.75rem;
+  }
+  @media (min-width: 480px) { .cta__form { padding: 2.25rem; } }
+
+  .cta__row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+  @media (min-width: 560px) { .cta__row { grid-template-columns: 1fr 1fr; } }
+
+  .cta__field { margin-bottom: 1.1rem; }
+  .cta__row .cta__field { margin-bottom: 0; }
+  .cta__field label {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    color: color-mix(in srgb, var(--color-paper) 70%, transparent);
+    margin-bottom: 0.45rem;
+  }
+  .cta__field input,
+  .cta__field textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    background: color-mix(in srgb, var(--color-ink-950) 55%, transparent);
+    border: 1px solid color-mix(in srgb, white 14%, transparent);
+    border-radius: 0.8rem;
+    color: var(--color-paper);
+    font: inherit;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .cta__field input::placeholder,
+  .cta__field textarea::placeholder { color: color-mix(in srgb, var(--color-paper) 40%, transparent); }
+  .cta__field input:focus,
+  .cta__field textarea:focus {
+    outline: none;
+    border-color: var(--color-sage);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-sage) 28%, transparent);
+  }
+  .cta__field textarea { resize: vertical; }
+
+  .cta__submit { width: 100%; margin-top: 1.5rem; }
+  .cta__submit :global(svg) { width: 1.1rem; height: 1.1rem; }
+
+  .cta__privacy {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    margin-top: 1rem;
+    font-size: 0.8rem;
+    color: color-mix(in srgb, var(--color-paper) 55%, transparent);
+  }
+  .cta__privacy :global(svg) { width: 0.9rem; height: 0.9rem; }
+  .cta__demo-note {
+    margin-top: 0.75rem;
+    text-align: center;
+    font-size: 0.72rem;
+    color: color-mix(in srgb, var(--color-paper) 40%, transparent);
+    font-style: italic;
+  }
+</style>

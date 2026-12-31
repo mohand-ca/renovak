@@ -1,0 +1,143 @@
+---
+import { useTranslations, localize, localizedPath, type Lang } from '../i18n/utils';
+import { Icon } from 'astro-icon/components';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import PageHeader from './PageHeader.astro';
+import Placeholder from './Placeholder.astro';
+import ProjectCard from './ProjectCard.astro';
+import CtaBand from './CtaBand.astro';
+
+interface Props {
+  lang: Lang;
+  project: CollectionEntry<'projets'>;
+}
+const { lang, project } = Astro.props;
+const t = useTranslations(lang);
+const { data } = project;
+const v = data.variant as 1 | 2 | 3 | 4 | 5 | 6;
+
+const others = (await getCollection('projets'))
+  .filter((p) => p.id !== project.id)
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3);
+
+const meta = [
+  { icon: 'tag', label: t('pages.project.category'), value: localize(data.category, lang) },
+  { icon: 'map-pin', label: t('pages.project.location'), value: data.location },
+  ...(data.year ? [{ icon: 'calendar', label: t('pages.project.year'), value: String(data.year) }] : []),
+];
+---
+
+<PageHeader
+  lang={lang}
+  eyebrow={localize(data.category, lang)}
+  title={localize(data.title, lang)}
+  subtitle={localize(data.summary, lang)}
+  breadcrumb={[
+    { label: t('nav.realisations'), href: localizedPath('/realisations', lang) },
+    { label: localize(data.title, lang) },
+  ]}
+/>
+
+<section class="section">
+  <div class="u-container">
+    <div class="pd-cover">
+      <Placeholder variant={v} ratio="16/9" label={localize(data.title, lang)} icon="camera" />
+    </div>
+
+    <div class="pd-body">
+      <div class="pd-main">
+        <h2 class="pd-h2">{t('pages.project.about_title')}</h2>
+        <p class="pd-desc">{localize(data.description, lang)}</p>
+        <div class="pd-gallery">
+          <Placeholder variant={((v % 6) + 1) as 1|2|3|4|5|6} ratio="4/3" label="Photo" icon="image" />
+          <Placeholder variant={(((v + 1) % 6) + 1) as 1|2|3|4|5|6} ratio="4/3" label="Photo" icon="image" />
+        </div>
+      </div>
+
+      <aside class="pd-aside">
+        <dl class="pd-meta">
+          {
+            meta.map((m) => (
+              <div>
+                <dt><Icon name={`lucide:${m.icon}`} /> {m.label}</dt>
+                <dd>{m.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <a href={localizedPath('/realisations', lang)} class="pd-back">
+          <Icon name="lucide:arrow-left" /> {t('pages.project.back')}
+        </a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+{
+  others.length > 0 && (
+    <section class="section section--tight pd-more">
+      <div class="u-container">
+        <h2 class="pd-more__title">{t('pages.project.more')}</h2>
+        <div class="pd-more__grid">
+          {others.map((p) => <ProjectCard lang={lang} project={p} />)}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<CtaBand lang={lang} />
+
+<style>
+  .pd-cover { border-radius: var(--radius-2xl); overflow: hidden; box-shadow: var(--shadow-lift); }
+  .pd-cover :global(.ph) { border-radius: 0; }
+
+  .pd-body {
+    margin-top: 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  @media (min-width: 1000px) { .pd-body { grid-template-columns: 1.7fr 1fr; gap: 3.5rem; align-items: start; } }
+
+  .pd-h2 { font-size: 1.6rem; margin-bottom: 1rem; }
+  .pd-desc { font-size: 1.12rem; line-height: 1.7; color: var(--color-charcoal); }
+  .pd-gallery {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  @media (min-width: 560px) { .pd-gallery { grid-template-columns: repeat(2, 1fr); } }
+
+  .pd-aside { position: relative; }
+  @media (min-width: 1000px) { .pd-aside { position: sticky; top: 6.5rem; } }
+  .pd-meta {
+    margin: 0;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-soft);
+    padding: 1.5rem;
+    display: grid;
+    gap: 1.1rem;
+  }
+  .pd-meta dt {
+    display: flex; align-items: center; gap: 0.45rem;
+    font-family: var(--font-display); font-size: 0.78rem; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--color-muted);
+  }
+  .pd-meta dt :global(svg) { width: 0.95rem; height: 0.95rem; color: var(--color-sage-600); }
+  .pd-meta dd { margin: 0.25rem 0 0; font-size: 1.05rem; color: var(--color-ink); font-weight: 500; }
+  .pd-back {
+    display: inline-flex; align-items: center; gap: 0.45rem; margin-top: 1.25rem;
+    font-family: var(--font-display); color: var(--color-sage-600);
+  }
+  .pd-back :global(svg) { width: 1.05rem; height: 1.05rem; }
+
+  .pd-more { background: var(--color-paper-dim); }
+  .pd-more__title { font-size: 1.6rem; margin-bottom: 1.5rem; }
+  .pd-more__grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+  @media (min-width: 768px) { .pd-more__grid { grid-template-columns: repeat(3, 1fr); } }
+</style>

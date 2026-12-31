@@ -1,0 +1,186 @@
+{
+  "meta": {
+    "title": "{siteName} — Rénovation & construction, Grand Montréal",
+    "description": "{siteName} : entrepreneur général en rénovation résidentielle et commerciale dans le Grand Montréal. Cuisines, salles de bain, sous-sols, agrandissements. Soumission gratuite."
+  },
+  "nav": {
+    "services": "Services",
+    "realisations": "Réalisations",
+    "process": "Notre démarche",
+    "about": "À propos",
+    "avis": "Avis",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "quote": "Soumission gratuite",
+    "skip": "Aller au contenu"
+  },
+  "pages": {
+    "services": {
+      "eyebrow": "Nos services",
+      "title": "Des travaux soignés, pour chaque pièce.",
+      "subtitle": "Résidentiel et commercial — un seul entrepreneur responsable, du plan à la finition.",
+      "card_cta": "Voir le service"
+    },
+    "service": {
+      "features_title": "Ce qui est inclus",
+      "other_title": "Autres services"
+    },
+    "realisations": {
+      "eyebrow": "Réalisations",
+      "title": "Nos projets récents.",
+      "subtitle": "Un aperçu de notre savoir-faire, chez de vrais clients du Grand Montréal.",
+      "filter_all": "Tous",
+      "view": "Voir le projet",
+      "empty": "Aucun projet dans cette catégorie pour le moment."
+    },
+    "project": {
+      "about_title": "À propos du projet",
+      "category": "Catégorie",
+      "location": "Secteur",
+      "year": "Année",
+      "back": "Retour aux réalisations",
+      "more": "Autres réalisations"
+    },
+    "avis": {
+      "eyebrow": "Témoignages",
+      "title": "Ce que nos clients disent de nous.",
+      "subtitle": "La satisfaction de nos clients est notre meilleure publicité."
+    },
+    "about": {
+      "eyebrow": "À propos",
+      "title": "Un entrepreneur de confiance, près de chez vous.",
+      "subtitle": "{siteName}, c'est une équipe de passionnés du bâtiment au service du Grand Montréal.",
+      "body1": "Texte de démonstration — présentez ici l'histoire de l'entreprise, ses valeurs et son équipe. Depuis sa fondation, {siteName} accompagne les propriétaires dans la transformation de leur maison avec le même engagement : un travail soigné, à prix fixe et dans les délais.",
+      "body2": "Notre approche met le plan avant la pelle : on prend le temps de bien comprendre vos besoins avant de commencer, pour éviter les mauvaises surprises.",
+      "values_title": "Nos valeurs"
+    },
+    "contact": {
+      "eyebrow": "Contact",
+      "title": "Parlons de votre projet.",
+      "subtitle": "Obtenez une soumission détaillée et gratuite. On vous répond rapidement.",
+      "info_title": "Nos coordonnées",
+      "form_title": "Demande de soumission"
+    }
+  },
+  "lang": {
+    "switch": "English",
+    "label": "Changer de langue"
+  },
+  "hero": {
+    "eyebrow": "Entrepreneur général · Grand Montréal",
+    "title_lead": "On rénove",
+    "title_emph": "sans mauvaises surprises.",
+    "subtitle": "De la cuisine à l'agrandissement complet, {siteName} livre des travaux soignés, à prix fixe et dans les délais. Un seul interlocuteur, du plan à la dernière vis.",
+    "cta_primary": "Obtenir ma soumission",
+    "cta_secondary": "Voir nos réalisations",
+    "trust": "Licence RBQ · Assuré & cautionné · Garantie écrite"
+  },
+  "services": {
+    "eyebrow": "Nos services",
+    "title": "Tout ce qui touche à votre bâtiment.",
+    "subtitle": "Résidentiel et commercial. Un seul entrepreneur responsable pour l'ensemble du projet.",
+    "cta": "Discuter de mon projet",
+    "items": [
+      { "title": "Cuisine", "desc": "Conception, armoires, comptoirs et finition clé en main." },
+      { "title": "Salle de bain", "desc": "Douches en céramique, plomberie, ventilation et luminaire." },
+      { "title": "Sous-sol", "desc": "Aménagement complet : isolation, planchers, chambre et salle d'eau." },
+      { "title": "Agrandissement", "desc": "Rallonge, deuxième étage, structure et fondation." },
+      { "title": "Toiture & revêtement", "desc": "Toiture, fenêtres, portes et revêtement extérieur." },
+      { "title": "Commercial", "desc": "Aménagement de locaux, bureaux et commerces au détail." }
+    ]
+  },
+  "why": {
+    "eyebrow": "Pourquoi {siteName}",
+    "title": "La tranquillité d'esprit, par écrit.",
+    "subtitle": "La rénovation fait peur pour de bonnes raisons. On a bâti notre façon de travailler pour éliminer chacune d'elles.",
+    "points": [
+      { "title": "Prix fixe, pas de surprise", "desc": "Un contrat clair et détaillé. Le prix convenu est le prix payé — les changements sont approuvés par écrit avant les travaux." },
+      { "title": "Échéancier respecté", "desc": "Un calendrier réaliste dès le départ et un chargé de projet qui vous tient informé chaque semaine." },
+      { "title": "Un seul responsable", "desc": "Du plan à l'inspection finale, un interlocuteur unique coordonne tous les corps de métier." },
+      { "title": "Travail garanti", "desc": "Garantie écrite sur la main-d'œuvre, en plus des garanties des fabricants et de la GCR." }
+    ]
+  },
+  "badges": {
+    "title": "Accrédité et reconnu"
+  },
+  "gallery": {
+    "eyebrow": "Réalisations",
+    "title": "Du concret, chez de vrais clients.",
+    "subtitle": "Glissez pour comparer l'avant et l'après.",
+    "before": "Avant",
+    "after": "Après",
+    "cta": "Voir plus de projets"
+  },
+  "stats": {
+    "years": "Années d'expérience",
+    "projects": "Projets livrés",
+    "rating": "Note moyenne des clients",
+    "satisfaction": "Clients satisfaits"
+  },
+  "testimonials": {
+    "eyebrow": "Témoignages",
+    "title": "Ce que nos clients en disent.",
+    "items": [
+      { "quote": "Équipe propre, ponctuelle et à l'écoute. Notre cuisine a été livrée exactement comme promis, au jour près.", "name": "Marie-Claude L.", "location": "Rosemont" },
+      { "quote": "Le prix fixe nous a rassurés dès le départ. Aucun extra surprise, communication impeccable tout le long.", "name": "David T.", "location": "Laval" },
+      { "quote": "Agrandissement majeur mené de main de maître. On recommande {siteName} sans hésiter.", "name": "Sophie & Marc", "location": "Longueuil" }
+    ]
+  },
+  "process": {
+    "eyebrow": "Notre démarche",
+    "title": "Quatre étapes, zéro flou.",
+    "subtitle": "Une méthode éprouvée qui met le plan avant la pelle.",
+    "steps": [
+      { "title": "Rencontre & vision", "desc": "On visite, on écoute vos besoins et votre budget, et on définit la portée du projet." },
+      { "title": "Plan & prix fixe", "desc": "Vous recevez une soumission détaillée et un échéancier clair — avant tout engagement." },
+      { "title": "Exécution", "desc": "Nos équipes réalisent les travaux proprement, avec un suivi hebdomadaire." },
+      { "title": "Livraison & garantie", "desc": "Inspection finale avec vous, nettoyage complet et garantie écrite remise en main propre." }
+    ]
+  },
+  "area": {
+    "eyebrow": "Zone desservie",
+    "title": "Au service du Grand Montréal.",
+    "subtitle": "{siteName} intervient sur l'île de Montréal et les couronnes nord et sud.",
+    "cities": ["Montréal", "Laval", "Longueuil", "Rive-Nord", "Rive-Sud", "Ouest-de-l'Île"],
+    "note": "Votre secteur n'est pas listé ? Écrivez-nous, on se déplace souvent plus loin."
+  },
+  "faq": {
+    "eyebrow": "Questions fréquentes",
+    "title": "Les réponses avant de commencer.",
+    "items": [
+      { "q": "La soumission est-elle vraiment gratuite ?", "a": "Oui. La visite et la soumission détaillée sont gratuites et sans engagement. Vous repartez avec un prix clair." },
+      { "q": "Est-ce que le prix peut changer en cours de projet ?", "a": "Le prix convenu est fixe. Tout changement demandé en cours de route est chiffré et approuvé par écrit avant d'être exécuté." },
+      { "q": "Avez-vous une licence RBQ et des assurances ?", "a": "Oui. {siteName} détient une licence RBQ valide, est assuré en responsabilité et cautionné. Les preuves vous sont remises sur demande." },
+      { "q": "Combien de temps dure un projet typique ?", "a": "Une salle de bain prend généralement 2 à 3 semaines, une cuisine 3 à 5, un agrandissement plusieurs mois. On fixe un échéancier réaliste dès le départ." },
+      { "q": "Offrez-vous une garantie ?", "a": "Oui, une garantie écrite sur la main-d'œuvre, en plus des garanties des fabricants et, le cas échéant, de la Garantie de construction résidentielle (GCR)." }
+    ]
+  },
+  "cta": {
+    "eyebrow": "Prêt à commencer ?",
+    "title": "Parlons de votre projet.",
+    "subtitle": "Obtenez une soumission détaillée et gratuite. On vous répond rapidement.",
+    "button": "Demander ma soumission",
+    "or": "ou appelez-nous au",
+    "name": "Nom complet",
+    "phone": "Téléphone",
+    "email": "Courriel",
+    "project": "Décrivez votre projet",
+    "send": "Envoyer la demande",
+    "privacy": "Vos coordonnées restent confidentielles.",
+    "placeholder_note": "Formulaire de démonstration — le branchement d'envoi sera ajouté avec la fonctionnalité de devis."
+  },
+  "footer": {
+    "tagline": "Rénovation et construction soignées dans le Grand Montréal.",
+    "nav_title": "Navigation",
+    "services_title": "Services",
+    "contact_title": "Contact",
+    "hours_title": "Heures d'ouverture",
+    "weekdays": "Lun – Ven",
+    "saturday": "Samedi",
+    "sunday": "Dimanche",
+    "closed": "Fermé",
+    "rbq": "Licence RBQ",
+    "rights": "Tous droits réservés.",
+    "built_note": "Contenu de démonstration — à remplacer par les informations réelles du client."
+  }
+}

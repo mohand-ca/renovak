@@ -1,0 +1,113 @@
+---
+import { useTranslations, type Lang } from '../i18n/utils';
+import { stats } from '../config/site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section class="stats">
+  <div class="u-container">
+    <dl class="stats__grid">
+      {
+        stats.map((s, i) => (
+          <div class="stat reveal" data-delay={i * 70}>
+            <dt class="stat__value" data-count={s.value}>{s.value}</dt>
+            <dd class="stat__label">{t(`stats.${s.key}`)}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<script>
+  // Compteurs animés — montent de 0 à la valeur quand la section entre à l'écran.
+  const els = Array.from(document.querySelectorAll<HTMLElement>('.stat__value[data-count]'));
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const run = (el: HTMLElement) => {
+    const raw = el.dataset.count ?? '';
+    const match = raw.match(/([\d.,]+)/);
+    if (!match) return;
+    const numStr = match[1].replace(',', '.');
+    const target = parseFloat(numStr);
+    const decimals = (numStr.split('.')[1] ?? '').length;
+    const prefix = raw.slice(0, match.index);
+    const suffix = raw.slice((match.index ?? 0) + match[1].length);
+    const dur = 1400;
+    let start: number | null = null;
+    const step = (ts: number) => {
+      if (start === null) start = ts;
+      const p = Math.min((ts - start) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const val = (target * eased).toFixed(decimals);
+      el.textContent = `${prefix}${val}${suffix}`;
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
+  if (prefersReduced || !('IntersectionObserver' in window)) {
+    // valeurs finales déjà en place
+  } else {
+    els.forEach((el) => (el.textContent = el.dataset.count?.replace(/[\d.,]+/, '0') ?? '0'));
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            run(e.target as HTMLElement);
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.4 },
+    );
+    els.forEach((el) => io.observe(el));
+  }
+</script>
+
+<style>
+  .stats { padding-block: 4rem; }
+  .stats__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem 1.5rem;
+    margin: 0;
+  }
+  @media (min-width: 900px) { .stats__grid { grid-template-columns: repeat(4, 1fr); } }
+
+  .stat {
+    text-align: center;
+    position: relative;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 900px) {
+    .stat + .stat::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 12%;
+      height: 76%;
+      width: 1px;
+      background: var(--color-line);
+    }
+  }
+  .stat__value {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2.75rem, 1.5rem + 4vw, 4rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--color-ink);
+  }
+  .stat__label {
+    margin: 0.75rem 0 0;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: var(--color-muted);
+  }
+</style>

@@ -1,0 +1,278 @@
+/* Polices auto-hébergées (Fontsource) — doivent précéder les autres imports */
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource-variable/hanken-grotesk';
+@import 'tailwindcss';
+
+/* ───────────────────────────────────────────────────────────────────────────
+   TOKENS DE DESIGN — source unique. Changer la palette ici se propage partout.
+   ─────────────────────────────────────────────────────────────────────────── */
+@theme {
+  /* Surfaces & fond */
+  --color-paper: #faf9f6; /* fond chaud */
+  --color-paper-dim: #f1efe9; /* alternance de section */
+  --color-surface: #ffffff;
+
+  /* Primaire — bleu pétrole profond (confiance) */
+  --color-ink: #122e3f;
+  --color-ink-700: #1d4256;
+  --color-ink-800: #15323f;
+  --color-ink-900: #0c2130;
+  --color-ink-950: #081a26;
+
+  /* Accent — vert eucalyptus (rare et précieux) */
+  --color-sage: #6e8c7b;
+  --color-sage-600: #577664;
+  --color-sage-100: #e3ebe5;
+
+  /* Accent chaud secondaire — terre/argile (usage parcimonieux) */
+  --color-clay: #c0674a;
+
+  /* Texte */
+  --color-charcoal: #1f2421;
+  --color-muted: #5c655e;
+  --color-line: #e6e2d9; /* bordures discrètes */
+
+  /* Typographie */
+  --font-display: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* Élévation — profondeur réelle (lumière venant du haut) */
+  --shadow-soft: 0 1px 2px rgba(12, 33, 48, 0.04), 0 10px 30px -12px rgba(12, 33, 48, 0.14);
+  --shadow-lift: 0 2px 6px rgba(12, 33, 48, 0.06), 0 26px 50px -16px rgba(12, 33, 48, 0.22);
+  --shadow-glow: 0 0 0 1px rgba(110, 140, 123, 0.25), 0 18px 40px -14px rgba(110, 140, 123, 0.35);
+
+  /* Rayons */
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.75rem;
+
+  /* Transition signature */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   BASE
+   ─────────────────────────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-charcoal);
+    font-family: var(--font-body);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    color: var(--color-ink);
+  }
+
+  ::selection {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-sage);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   SIGNATURE & UTILITAIRES
+   ─────────────────────────────────────────────────────────────────────────── */
+@layer components {
+  /* Conteneur de contenu */
+  .u-container {
+    width: 100%;
+    max-width: 78rem;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+  @media (min-width: 768px) {
+    .u-container { padding-inline: 2.5rem; }
+  }
+
+  /* Élément SIGNATURE : eyebrow avec un filet (clin d'œil au trait de plan) */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-sage-600);
+  }
+  .eyebrow::before {
+    content: '';
+    width: 2rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.6;
+  }
+  .eyebrow--center::after {
+    content: '';
+    width: 2rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.6;
+  }
+
+  /* Grain subtil pour casser les aplats (surtout sur fond foncé) */
+  .grain { position: relative; isolation: isolate; }
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.4;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Boutons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 0.95rem;
+    line-height: 1;
+    padding: 0.95rem 1.5rem;
+    border-radius: 999px;
+    transition: transform 0.2s var(--ease-out-soft), box-shadow 0.2s var(--ease-out-soft),
+      background-color 0.2s var(--ease-out-soft), color 0.2s var(--ease-out-soft);
+    will-change: transform;
+  }
+  .btn-primary {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+    box-shadow: var(--shadow-soft);
+  }
+  .btn-primary:hover {
+    background-color: var(--color-ink-900);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lift);
+  }
+  .btn-primary:active { transform: translateY(0); }
+  .btn-accent {
+    background-color: var(--color-sage);
+    color: #fff;
+    box-shadow: var(--shadow-soft);
+  }
+  .btn-accent:hover {
+    background-color: var(--color-sage-600);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+  }
+  .btn-ghost {
+    background-color: transparent;
+    color: var(--color-ink);
+    border: 1px solid var(--color-line);
+  }
+  .btn-ghost:hover {
+    border-color: var(--color-ink);
+    transform: translateY(-2px);
+  }
+
+  /* Carte de base */
+  .card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.3s var(--ease-out-soft), box-shadow 0.3s var(--ease-out-soft),
+      border-color 0.3s var(--ease-out-soft);
+  }
+
+  /* Titres de section dramatiques */
+  .section-title {
+    font-size: clamp(2rem, 1.3rem + 3vw, 3.4rem);
+    line-height: 1.02;
+  }
+
+  /* RYTHME VERTICAL GLOBAL — padding de section cohérent partout.
+     (Auparavant défini uniquement dans un composant scopé → sections collées.) */
+  .section {
+    padding-block: 5.5rem;
+  }
+  @media (min-width: 768px) {
+    .section { padding-block: 7.5rem; }
+  }
+  /* Variante plus serrée quand on veut rapprocher deux blocs liés */
+  .section--tight { padding-block: 3.5rem; }
+  @media (min-width: 768px) {
+    .section--tight { padding-block: 5rem; }
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   MARQUEE — bande défilante continue (vie)
+   ─────────────────────────────────────────────────────────────────────────── */
+@layer components {
+  .marquee {
+    display: flex;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .marquee__track {
+    display: flex;
+    flex-shrink: 0;
+    gap: 1.25rem;
+    padding-right: 1.25rem;
+    animation: marquee 38s linear infinite;
+  }
+  .marquee:hover .marquee__track { animation-play-state: paused; }
+  /* La piste contient le contenu dupliqué (2 moitiés identiques) → -50% = boucle continue. */
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee__track { animation: none; }
+    .marquee { -webkit-mask-image: none; mask-image: none; overflow-x: auto; }
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   MOTION — révélations à l'entrée (sécurisées reduced-motion)
+   ─────────────────────────────────────────────────────────────────────────── */
+@layer utilities {
+  /* Animé uniquement si JS est présent — sinon le contenu reste visible
+     (sécurité SEO / LCP / no-JS). */
+  html.js .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.7s var(--ease-out-soft), transform 0.7s var(--ease-out-soft);
+  }
+  html.js .reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html.js .reveal { opacity: 1; transform: none; }
+  }
+}

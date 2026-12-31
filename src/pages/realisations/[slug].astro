@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectDetail from '../../components/ProjectDetail.astro';
+import { localize } from '../../i18n/utils';
+import { site } from '../../config/site';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projets');
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+
+const lang = 'fr';
+const { project } = Astro.props;
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${localize(project.data.title, lang)} — ${site.name}`}
+  description={localize(project.data.summary, lang)}
+>
+  <ProjectDetail lang={lang} project={project} />
+</BaseLayout>
