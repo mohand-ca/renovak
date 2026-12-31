@@ -40,15 +40,7 @@ const services = (await getCollection('services')).sort((a, b) => a.data.order -
 </section>
 
 <style>
-  .section-head { max-width: 42rem; margin-bottom: 3rem; }
-  .section-title { margin-top: 1rem; }
-  .section-sub {
-    margin-top: 1rem;
-    font-size: 1.1rem;
-    line-height: 1.6;
-    color: var(--color-muted);
-  }
-
+  /* Rythme de l'en-tête de section : désormais global (voir global.css). */
   .services-grid {
     display: grid;
     grid-template-columns: 1fr;

@@ -219,6 +219,20 @@
     line-height: 1.02;
   }
 
+  /* RYTHME DE L'EN-TÊTE DE SECTION — global (auparavant scopé à ServicesGrid
+     → titre/sous-titre collés au contenu dans BeforeAfter, Testimonials…).
+     Sélecteurs descendants : n'affecte que les .section-title/.section-sub
+     DANS un .section-head (WhyUs, CTASection, FAQ, ServiceArea gardent leur
+     propre mise en page). */
+  .section-head { max-width: 42rem; margin-bottom: 3rem; }
+  .section-head .section-title { margin-top: 1rem; }
+  .section-head .section-sub {
+    margin-top: 1rem;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--color-muted);
+  }
+
   /* RYTHME VERTICAL GLOBAL — padding de section cohérent partout.
      (Auparavant défini uniquement dans un composant scopé → sections collées.) */
   .section {
