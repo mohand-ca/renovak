@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "{siteName} — Rénovation & construction, Grand Montréal",
-    "description": "{siteName} : entrepreneur général en rénovation résidentielle et commerciale dans le Grand Montréal. Cuisines, salles de bain, sous-sols, agrandissements. Soumission gratuite."
+    "description": "{siteName} : entrepreneur général en rénovation dans le Grand Montréal. Cuisines, salles de bain, sous-sols et agrandissements — à prix fixe, dans les délais et garantis par écrit. Soumission gratuite et sans engagement."
   },
   "nav": {
     "services": "Services",
@@ -57,7 +57,7 @@
     "contact": {
       "eyebrow": "Contact",
       "title": "Parlons de votre projet.",
-      "subtitle": "Obtenez une soumission détaillée et gratuite. On vous répond rapidement.",
+      "subtitle": "Obtenez une soumission détaillée et gratuite, sans engagement. Décrivez-nous votre projet — on vous répond rapidement.",
       "info_title": "Nos coordonnées",
       "form_title": "Demande de soumission"
     }
@@ -70,8 +70,8 @@
     "eyebrow": "Entrepreneur général · Grand Montréal",
     "title_lead": "On rénove",
     "title_emph": "sans mauvaises surprises.",
-    "subtitle": "De la cuisine à l'agrandissement complet, {siteName} livre des travaux soignés, à prix fixe et dans les délais. Un seul interlocuteur, du plan à la dernière vis.",
-    "cta_primary": "Obtenir ma soumission",
+    "subtitle": "Prix fixe, échéancier respecté, un seul interlocuteur — du plan à la dernière vis. {siteName} rénove cuisines, salles de bain, sous-sols et agrandissements dans le Grand Montréal.",
+    "cta_primary": "Obtenir ma soumission gratuite",
     "cta_secondary": "Voir nos réalisations",
     "trust": "Licence RBQ · Assuré & cautionné · Garantie écrite"
   },
@@ -158,8 +158,8 @@
   "cta": {
     "eyebrow": "Prêt à commencer ?",
     "title": "Parlons de votre projet.",
-    "subtitle": "Obtenez une soumission détaillée et gratuite. On vous répond rapidement.",
-    "button": "Demander ma soumission",
+    "subtitle": "Obtenez une soumission détaillée et gratuite, sans engagement. Décrivez-nous votre projet — on vous répond rapidement.",
+    "button": "Demander ma soumission gratuite",
     "or": "ou appelez-nous au",
     "name": "Nom complet",
     "phone": "Téléphone",

@@ -49,6 +49,13 @@ Passage d'une page unique à un **site multi-pages** (32 pages générées, FR +
 
 ### Reste à faire sur le multi-pages
 - [ ] Remplir le vrai contenu des pages (textes services/projets, placeholders à remplacer).
+  - ✅ **Passe de contenu « vendeur »** (révision copywriting FR/EN, voix verrouillée conservée,
+    **zéro fait nouveau** — recombinaison des arguments existants) : hero (sous-titre bénéfices
+    en tête), CTA (« soumission gratuite »), `meta.description` (SEO), sous-titres contact/CTA.
+    Marqueurs « démo » **retirés des services** (copy de capacité générique).
+  - ⏳ Restent explicitement en placeholder (spécifiques à confirmer / fabriqués) : histoire &
+    valeurs de l'entreprise (`about`), **projets** (titres/lieux/années + marqueur « démo » conservé),
+    **témoignages**, statistiques, licence RBQ et coordonnées légales.
 - [ ] Déplacer vers i18n les quelques textes encore en ligne dans `Hero`/`BeforeAfter`/`ServiceArea`.
 - [ ] SEO complet : sitemap, `hreflang`, Open Graph images.
 - [ ] **Intégrer les vraies photos** (hero en image de fond + galerie/projets) — levier n°1 demandé par le client.

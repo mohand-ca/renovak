@@ -4,8 +4,8 @@ summary:
   fr: "Douches en céramique, plomberie, ventilation et luminaire."
   en: "Tiled showers, plumbing, ventilation and lighting."
 description:
-  fr: "Salles de bain complètes : douche en céramique, bain autoportant, vanité, plancher chauffant, ventilation et éclairage. Travaux propres et étanchéité soignée, garantis par écrit. (Texte de démonstration — à remplacer.)"
-  en: "Complete bathrooms: tiled shower, freestanding tub, vanity, heated floor, ventilation and lighting. Clean work and careful waterproofing, backed by a written warranty. (Demo text — to be replaced.)"
+  fr: "Offrez-vous une salle de bain digne d'un spa : douche en céramique, bain autoportant, vanité, plancher chauffant, ventilation et éclairage. Travaux propres, étanchéité soignée et garantie écrite."
+  en: "Give yourself a spa-worthy bathroom: tiled shower, freestanding tub, vanity, heated floor, ventilation and lighting. Clean work, careful waterproofing and a written warranty."
 features:
   - { fr: "Douche en céramique", en: "Tiled shower" }
   - { fr: "Plancher chauffant", en: "Heated floor" }

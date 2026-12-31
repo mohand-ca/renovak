@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "{siteName} — Renovation & Construction, Greater Montreal",
-    "description": "{siteName}: general contractor for residential and commercial renovation across Greater Montreal. Kitchens, bathrooms, basements, additions. Free quote."
+    "description": "{siteName}: general contractor for renovation across Greater Montreal. Kitchens, bathrooms, basements and additions — at a fixed price, on schedule and backed by a written warranty. Free, no-obligation quote."
   },
   "nav": {
     "services": "Services",
@@ -57,7 +57,7 @@
     "contact": {
       "eyebrow": "Contact",
       "title": "Let's talk about your project.",
-      "subtitle": "Get a detailed, free quote. We get back to you quickly.",
+      "subtitle": "Get a detailed, free quote with no obligation. Tell us about your project — we get back to you quickly.",
       "info_title": "Our contact details",
       "form_title": "Quote request"
     }
@@ -70,8 +70,8 @@
     "eyebrow": "General Contractor · Greater Montreal",
     "title_lead": "We renovate",
     "title_emph": "without the surprises.",
-    "subtitle": "From a kitchen refresh to a full addition, {siteName} delivers clean work, at a fixed price and on schedule. One point of contact, from the first plan to the last screw.",
-    "cta_primary": "Get my quote",
+    "subtitle": "Fixed price, schedule kept, one point of contact — from the first plan to the last screw. {siteName} renovates kitchens, bathrooms, basements and additions across Greater Montreal.",
+    "cta_primary": "Get my free quote",
     "cta_secondary": "See our work",
     "trust": "RBQ licensed · Insured & bonded · Written warranty"
   },
@@ -158,8 +158,8 @@
   "cta": {
     "eyebrow": "Ready to start?",
     "title": "Let's talk about your project.",
-    "subtitle": "Get a detailed, free quote. We get back to you quickly.",
-    "button": "Request my quote",
+    "subtitle": "Get a detailed, free quote with no obligation. Tell us about your project — we get back to you quickly.",
+    "button": "Request my free quote",
     "or": "or call us at",
     "name": "Full name",
     "phone": "Phone",
