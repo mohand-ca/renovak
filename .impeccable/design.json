@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-30T00:00:00Z",
+  "title": "Design System: Renovak",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "primary",
+        "displayName": "Bleu Atelier",
+        "canonical": "#122e3f",
+        "tonalRamp": ["#081a26", "#0c2130", "#122e3f", "#1d4256", "#3a5f73", "#6b8a9b", "#a7bcc6", "#dde7eb"]
+      },
+      "sage": {
+        "role": "secondary",
+        "displayName": "Eucalyptus",
+        "canonical": "#6e8c7b",
+        "tonalRamp": ["#1f2e26", "#2f463a", "#3e5848", "#50705d", "#6e8c7b", "#93ad9e", "#bfd2c7", "#e3ebe5"]
+      },
+      "clay": {
+        "role": "tertiary",
+        "displayName": "Terre Cuite",
+        "canonical": "#c0674a",
+        "tonalRamp": ["#2e1711", "#4a251a", "#6e3626", "#8f4733", "#c0674a", "#d08b74", "#e2b3a3", "#f1dcd3"]
+      },
+      "paper": {
+        "role": "neutral-bg",
+        "displayName": "Papier Chaud",
+        "canonical": "#faf9f6",
+        "tonalRamp": ["#1f1e1b", "#38362f", "#55524a", "#7a776d", "#a3a096", "#cbc8bf", "#f1efe9", "#faf9f6"]
+      },
+      "charcoal": {
+        "role": "neutral-text",
+        "displayName": "Anthracite",
+        "canonical": "#1f2421",
+        "tonalRamp": ["#121412", "#1f2421", "#333a35", "#4c544d", "#5c655e", "#8a918b", "#bcc1bc", "#e8eae8"]
+      },
+      "line": {
+        "role": "neutral-border",
+        "displayName": "Filet",
+        "canonical": "#e6e2d9",
+        "tonalRamp": ["#2a2822", "#45423a", "#615d52", "#847f72", "#a8a295", "#c9c4b8", "#e6e2d9", "#f4f1ea"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Titre du hero uniquement — Space Grotesk serrée, text-wrap balance." },
+      "headline": { "displayName": "Headline", "purpose": "Titres de section (.section-title)." },
+      "title": { "displayName": "Title", "purpose": "Titres de carte et sous-titres de bloc." },
+      "body": { "displayName": "Body", "purpose": "Corps courant — Hanken Grotesk, line-height 1.6." },
+      "label": { "displayName": "Label", "purpose": "Eyebrows et micro-libellés UPPERCASE, tracking large." }
+    },
+    "shadows": [
+      { "name": "soft", "value": "0 1px 2px rgba(12,33,48,0.04), 0 10px 30px -12px rgba(12,33,48,0.14)", "purpose": "Repos : cartes et boutons." },
+      { "name": "lift", "value": "0 2px 6px rgba(12,33,48,0.06), 0 26px 50px -16px rgba(12,33,48,0.22)", "purpose": "Hover et formulaires : élévation structurelle." },
+      { "name": "glow", "value": "0 0 0 1px rgba(110,140,123,0.25), 0 18px 40px -14px rgba(110,140,123,0.35)", "purpose": "Halo sauge réservé aux éléments accent." }
+    ],
+    "motion": [
+      { "name": "ease-out-soft", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Transition signature : hovers et révélations." },
+      { "name": "reveal", "value": "opacity 0.7s + translateY(22px→0)", "purpose": "Révélation à l'entrée, JS uniquement, repli reduced-motion." },
+      { "name": "marquee", "value": "translateX(0→-50%) 38s linear infinite", "purpose": "Bande d'accréditations défilante continue, pause au hover." },
+      { "name": "hero-kenburns", "value": "scale(1.04→1.12) 21s ease-in-out infinite", "purpose": "Zoom lent du fond du hero (fondu entre 3 scènes)." }
+    ],
+    "breakpoints": [
+      { "name": "xs", "value": "480px" },
+      { "name": "sm", "value": "560px" },
+      { "name": "md", "value": "640px" },
+      { "name": "tablet", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "CTA principal de confiance — pilule pétrole profond, remonte au hover.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Demander une soumission</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; font-family: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif; font-weight: 500; font-size: 0.95rem; line-height: 1; padding: 0.95rem 1.5rem; border: none; border-radius: 999px; cursor: pointer; transition: transform 0.2s cubic-bezier(0.22,1,0.36,1), box-shadow 0.2s cubic-bezier(0.22,1,0.36,1), background-color 0.2s cubic-bezier(0.22,1,0.36,1); } .ds-btn-primary { background-color: #122e3f; color: #faf9f6; box-shadow: 0 1px 2px rgba(12,33,48,0.04), 0 10px 30px -12px rgba(12,33,48,0.14); } .ds-btn-primary:hover { background-color: #0c2130; transform: translateY(-2px); box-shadow: 0 2px 6px rgba(12,33,48,0.06), 0 26px 50px -16px rgba(12,33,48,0.22); } .ds-btn-primary:active { transform: translateY(0); } .ds-btn-primary:focus-visible { outline: 2px solid #6e8c7b; outline-offset: 3px; }"
+    },
+    {
+      "name": "Accent Button",
+      "kind": "button",
+      "refersTo": "button-accent",
+      "description": "CTA accent sauge — un seul par vue, halo glow au hover.",
+      "html": "<button class=\"ds-btn ds-btn-accent\">Nos réalisations<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M12 5l7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; font-family: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif; font-weight: 500; font-size: 0.95rem; line-height: 1; padding: 0.95rem 1.5rem; border: none; border-radius: 999px; cursor: pointer; transition: transform 0.2s cubic-bezier(0.22,1,0.36,1), box-shadow 0.2s cubic-bezier(0.22,1,0.36,1), background-color 0.2s cubic-bezier(0.22,1,0.36,1); } .ds-btn-accent { background-color: #50705d; color: #ffffff; box-shadow: 0 1px 2px rgba(12,33,48,0.04), 0 10px 30px -12px rgba(12,33,48,0.14); } .ds-btn-accent:hover { background-color: #3e5848; transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(110,140,123,0.25), 0 18px 40px -14px rgba(110,140,123,0.35); } .ds-btn-accent:active { transform: translateY(0); } .ds-btn-accent:focus-visible { outline: 2px solid #6e8c7b; outline-offset: 3px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Action secondaire discrète — contour filet, se fonce au hover.",
+      "html": "<button class=\"ds-btn ds-btn-ghost\">En savoir plus</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; font-family: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif; font-weight: 500; font-size: 0.95rem; line-height: 1; padding: 0.95rem 1.5rem; border-radius: 999px; cursor: pointer; transition: transform 0.2s cubic-bezier(0.22,1,0.36,1), border-color 0.2s cubic-bezier(0.22,1,0.36,1); } .ds-btn-ghost { background-color: transparent; color: #122e3f; border: 1px solid #e6e2d9; } .ds-btn-ghost:hover { border-color: #122e3f; transform: translateY(-2px); } .ds-btn-ghost:focus-visible { outline: 2px solid #6e8c7b; outline-offset: 3px; }"
+    },
+    {
+      "name": "Service Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Carte de service — pastille d'icône qui s'inverse et flèche d'angle qui glisse au hover.",
+      "html": "<a class=\"ds-service-card\" href=\"#\"><span class=\"ds-service-card__icon\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 20h20M4 20V8l8-5 8 5v12M9 20v-6h6v6\"/></svg></span><span class=\"ds-service-card__arrow\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 17L17 7M8 7h9v9\"/></svg></span><span class=\"ds-service-card__title\">Rénovation de cuisine</span><span class=\"ds-service-card__desc\">Conception, démolition et finition clé en main, dans les règles de l'art.</span></a>",
+      "css": ".ds-service-card { position: relative; display: block; text-decoration: none; background: #ffffff; border: 1px solid #e6e2d9; border-radius: 1.25rem; padding: 1.75rem; box-shadow: 0 1px 2px rgba(12,33,48,0.04), 0 10px 30px -12px rgba(12,33,48,0.14); transition: transform 0.3s cubic-bezier(0.22,1,0.36,1), box-shadow 0.3s cubic-bezier(0.22,1,0.36,1), border-color 0.3s cubic-bezier(0.22,1,0.36,1); overflow: hidden; } .ds-service-card:hover { transform: translateY(-6px); box-shadow: 0 2px 6px rgba(12,33,48,0.06), 0 26px 50px -16px rgba(12,33,48,0.22); border-color: #a9bfb2; } .ds-service-card__icon { display: inline-flex; align-items: center; justify-content: center; width: 3.25rem; height: 3.25rem; border-radius: 0.9rem; background: #e3ebe5; color: #50705d; margin-bottom: 1.25rem; transition: background-color 0.3s ease, color 0.3s ease; } .ds-service-card:hover .ds-service-card__icon { background: #122e3f; color: #faf9f6; } .ds-service-card__arrow { position: absolute; top: 1.75rem; right: 1.75rem; color: #e6e2d9; transition: color 0.3s ease, transform 0.3s cubic-bezier(0.22,1,0.36,1); } .ds-service-card:hover .ds-service-card__arrow { color: #50705d; transform: translate(2px,-2px); } .ds-service-card__title { display: block; font-family: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif; font-weight: 600; font-size: 1.3rem; letter-spacing: -0.02em; color: #122e3f; margin-bottom: 0.5rem; } .ds-service-card__desc { display: block; font-family: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif; color: #5c655e; line-height: 1.55; font-size: 0.975rem; }"
+    },
+    {
+      "name": "Form Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Champ de formulaire sur fond foncé — anneau de focus sauge, sans outline natif.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field__label\">Nom complet</span><input class=\"ds-field__input\" type=\"text\" placeholder=\"Votre nom\" /></label>",
+      "css": ".ds-field { display: block; } .ds-field__label { display: block; font-family: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif; font-size: 0.8rem; letter-spacing: 0.04em; color: rgba(250,249,246,0.7); margin-bottom: 0.45rem; } .ds-field__input { width: 100%; box-sizing: border-box; padding: 0.8rem 1rem; background: rgba(8,26,38,0.55); border: 1px solid rgba(255,255,255,0.14); border-radius: 0.8rem; color: #faf9f6; font: inherit; transition: border-color 0.2s ease, box-shadow 0.2s ease; } .ds-field__input::placeholder { color: rgba(250,249,246,0.4); } .ds-field__input:focus { outline: none; border-color: #6e8c7b; box-shadow: 0 0 0 3px rgba(110,140,123,0.28); }"
+    },
+    {
+      "name": "Eyebrow",
+      "kind": "custom",
+      "refersTo": "eyebrow",
+      "description": "Micro-titre signature prolongé d'un filet — le motif trait de plan du système.",
+      "html": "<p class=\"ds-eyebrow\">Nos services</p>",
+      "css": ".ds-eyebrow { display: inline-flex; align-items: center; gap: 0.75rem; font-family: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #50705d; margin: 0; } .ds-eyebrow::before { content: ''; width: 2rem; height: 1px; background: currentColor; opacity: 0.6; }"
+    },
+    {
+      "name": "Logo R Badge",
+      "kind": "custom",
+      "refersTo": "logo",
+      "description": "Marque signature — badge dégradé sauge→ink, highlight interne et point terre cuite.",
+      "html": "<a class=\"ds-logo\" href=\"#\"><span class=\"ds-logo__mark\"><span class=\"ds-logo__letter\">R</span></span><span class=\"ds-logo__word\">Renovak</span></a>",
+      "css": ".ds-logo { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; } .ds-logo__mark { position: relative; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 0.7rem; background: linear-gradient(145deg, #6e8c7b 0%, #1d4256 55%, #122e3f 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), inset 0 0 0 1px rgba(255,255,255,0.06), 0 4px 12px -4px rgba(12,33,48,0.4); overflow: hidden; transition: transform 0.25s cubic-bezier(0.22,1,0.36,1); } .ds-logo__mark::after { content: ''; position: absolute; inset: 0; background: radial-gradient(70% 60% at 25% 15%, rgba(255,255,255,0.3), transparent 60%); pointer-events: none; } .ds-logo__mark::before { content: ''; position: absolute; bottom: 0.3rem; right: 0.3rem; width: 0.35rem; height: 0.35rem; border-radius: 999px; background: #c0674a; box-shadow: 0 0 0 2px rgba(18,46,63,0.6); } .ds-logo:hover .ds-logo__mark { transform: translateY(-1px); } .ds-logo__letter { position: relative; z-index: 1; font-family: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif; font-weight: 700; font-size: 1.35rem; line-height: 1; color: #fff; letter-spacing: -0.02em; } .ds-logo__word { font-family: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif; font-weight: 600; font-size: 1.35rem; letter-spacing: -0.03em; color: #122e3f; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "L'atelier de l'artisan",
+    "overview": "Renovak se présente comme l'atelier d'un bâtisseur sérieux, pas comme une brochure corporative. Le système part de la matière : des bleus pétrole profonds qui portent une lumière réelle (highlights internes, ombres douces venues du haut), un grain subtil qui casse les aplats numériques, et des accents rares — un vert eucalyptus précieux, une pointe de terre cuite — posés comme des outils bien choisis sur un établi. Rien n'est décoratif sans raison ; tout évoque le travail bien fait, tangible, durable. La confiance se gagne par la densité et la retenue, non par le volume. Les sections claires respirent, puis cèdent la place à des sections foncées denses où le contraste fait l'argument. L'élément signature — un eyebrow prolongé d'un filet fin, clin d'œil au trait de plan — relie chaque section à l'idée du dessin et de la mesure.",
+    "keyCharacteristics": [
+      "Profondeur réelle : lumière du haut, ombres ambiantes douces + structurelles, highlights internes sur fond foncé.",
+      "Contraste de densité : sections claires aérées ↔ sections foncées denses.",
+      "Accents rares et précieux : sauge et terre cuite employés avec parcimonie.",
+      "Grain subtil et formes aux coins généreux ; aucun aplat numérique nu.",
+      "Signature « trait de plan » : eyebrow à filet + badge logo « R »."
+    ],
+    "rules": [
+      { "name": "La règle de l'accent précieux", "body": "Sauge et terre cuite ne remplissent jamais de grandes surfaces : focus, filets, pointes, halos, un seul CTA accent par vue. Si un accent occupe plus qu'un détail, c'est une erreur.", "section": "colors" },
+      { "name": "La règle du blanc jamais nu", "body": "Le fond est paper (crème), pas #fff ; les grands aplats foncés portent un grain ou un highlight interne. Aucune surface plate et numérique.", "section": "colors" },
+      { "name": "La règle de la lumière du haut", "body": "Toute ombre descend (offset Y positif, teinte pétrole), tout highlight interne coiffe le haut de l'élément. La source lumineuse est cohérente sur tout le site.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do réserver sauge et terre cuite aux détails (focus, filets, pointes, halos, un CTA accent par vue).",
+      "Do éclairer par le haut : ombres descendantes teintées pétrole + highlight interne haut sur fond foncé.",
+      "Do utiliser paper (#faf9f6) comme fond, jamais #fff nu ; poser un grain sur les grands aplats foncés.",
+      "Do composer en contraste de densité : sections claires aérées, sections foncées denses.",
+      "Do passer les titres en Space Grotesk serrée et le corps en Hanken Grotesk.",
+      "Do animer en translation verticale douce via ease-out-soft, avec repli prefers-reduced-motion + no-JS."
+    ],
+    "donts": [
+      "Don't verser dans le cliché BTP criard (jaune/noir chantier, damiers, typo agressive).",
+      "Don't produire du template corpo générique (bleu électrique, dégradés violets SaaS, aplats plats).",
+      "Don't tomber dans le luxe froid minimaliste (noir/blanc clinique, vide distant).",
+      "Don't copier la référence phxhomeremodeling.com : en retenir la structure de confiance, jamais le look.",
+      "Don't étaler un accent sur de grandes surfaces ni empiler plusieurs CTA accent dans une même vue.",
+      "Don't supprimer l'outline de focus sans anneau sauge équivalent ; ne jamais écrire le nom en dur."
+    ]
+  }
+}

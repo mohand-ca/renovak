@@ -167,7 +167,15 @@
     "project": "Describe your project",
     "send": "Send request",
     "privacy": "Your information stays confidential.",
-    "placeholder_note": "Demo form — submission wiring will be added with the quote feature."
+    "placeholder_note": "Demo form — submission wiring will be added with the quote feature.",
+    "required_legend": "Fields marked with an asterisk (*) are required.",
+    "errors": {
+      "name": "Please enter your name.",
+      "phone": "Please enter a phone number.",
+      "email": "This email address looks invalid."
+    },
+    "ack_title": "Demo.",
+    "ack_body": "Your request was not sent: submission wiring will arrive with the quote feature. To reach us right now:"
   },
   "footer": {
     "tagline": "Careful renovation and construction across Greater Montreal.",

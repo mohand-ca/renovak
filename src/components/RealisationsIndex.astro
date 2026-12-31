@@ -34,7 +34,7 @@ const categories = [...new Set(projects.map((p) => localize(p.data.category, lan
       {
         projects.map((p) => (
           <div class="proj-item" data-cat={localize(p.data.category, lang)}>
-            <ProjectCard lang={lang} project={p} />
+            <ProjectCard lang={lang} project={p} headingLevel={2} />
           </div>
         ))
       }

@@ -97,6 +97,62 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://renovak.ca'
       }
     </script>
 
+    <!-- Validation accessible des formulaires de devis (amélioration progressive).
+         Sans JS : la validation native (required/email) reste la base. -->
+    <script>
+      const quoteForms = document.querySelectorAll<HTMLFormElement>('[data-quote-form]');
+      quoteForms.forEach((form) => {
+        form.noValidate = true; // on prend le relais seulement si JS tourne
+        const ack = form.querySelector<HTMLElement>('[data-ack]');
+        const fields = Array.from(
+          form.querySelectorAll<HTMLInputElement>('input[required], input[type="email"]'),
+        );
+
+        const errorEl = (input: HTMLInputElement) => {
+          const id = input.getAttribute('aria-describedby');
+          return id ? document.getElementById(id) : null;
+        };
+        const setError = (input: HTMLInputElement, show: boolean) => {
+          input.setAttribute('aria-invalid', show ? 'true' : 'false');
+          errorEl(input)?.classList.toggle('is-shown', show);
+        };
+        const isValid = (input: HTMLInputElement) => {
+          const val = input.value.trim();
+          if (input.hasAttribute('required') && !val) return false;
+          if (input.type === 'email' && val && !input.checkValidity()) return false;
+          return true;
+        };
+
+        // Efface l'erreur dès que l'utilisateur corrige le champ.
+        fields.forEach((input) => {
+          input.addEventListener('input', () => {
+            if (input.getAttribute('aria-invalid') === 'true' && isValid(input)) setError(input, false);
+          });
+        });
+
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          let firstInvalid: HTMLInputElement | null = null;
+          fields.forEach((input) => {
+            const ok = isValid(input);
+            setError(input, !ok);
+            if (!ok && !firstInvalid) firstInvalid = input;
+          });
+          if (firstInvalid) {
+            ack?.classList.remove('is-shown');
+            firstInvalid.focus();
+            return;
+          }
+          // Tout est valide — accusé de réception honnête (démo, aucun envoi).
+          if (ack) {
+            ack.classList.add('is-shown');
+            ack.setAttribute('tabindex', '-1');
+            ack.focus();
+          }
+        });
+      });
+    </script>
+
     <style>
       .skip-link {
         position: fixed;

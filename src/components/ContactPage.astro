@@ -50,20 +50,23 @@ const t = useTranslations(lang);
       </div>
     </div>
 
-    <form class="contact__form" novalidate>
+    <form class="contact__form" data-quote-form>
       <h2 class="contact__h2">{t('pages.contact.form_title')}</h2>
       <div class="contact__field">
-        <label for="c-name">{t('cta.name')}</label>
-        <input id="c-name" name="name" type="text" autocomplete="name" required />
+        <label for="c-name">{t('cta.name')} <span class="field-required" aria-hidden="true">*</span></label>
+        <input id="c-name" name="name" type="text" autocomplete="name" required aria-describedby="c-name-err" />
+        <p class="field-error" id="c-name-err" role="alert"><Icon name="lucide:alert-circle" />{t('cta.errors.name')}</p>
       </div>
       <div class="contact__row">
         <div class="contact__field">
-          <label for="c-phone">{t('cta.phone')}</label>
-          <input id="c-phone" name="phone" type="tel" autocomplete="tel" required />
+          <label for="c-phone">{t('cta.phone')} <span class="field-required" aria-hidden="true">*</span></label>
+          <input id="c-phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="c-phone-err" />
+          <p class="field-error" id="c-phone-err" role="alert"><Icon name="lucide:alert-circle" />{t('cta.errors.phone')}</p>
         </div>
         <div class="contact__field">
           <label for="c-email">{t('cta.email')}</label>
-          <input id="c-email" name="email" type="email" autocomplete="email" />
+          <input id="c-email" name="email" type="email" autocomplete="email" aria-describedby="c-email-err" />
+          <p class="field-error" id="c-email-err" role="alert"><Icon name="lucide:alert-circle" />{t('cta.errors.email')}</p>
         </div>
       </div>
       <div class="contact__field">
@@ -74,6 +77,11 @@ const t = useTranslations(lang);
         {t('cta.send')} <Icon name="lucide:arrow-right" />
       </button>
       <p class="contact__note">{t('cta.placeholder_note')}</p>
+      <p class="form-req-legend">{t('cta.required_legend')}</p>
+      <div class="form-ack" data-ack role="status" aria-live="polite">
+        <strong>{t('cta.ack_title')}</strong> {t('cta.ack_body')}{' '}
+        <a href={site.phone.href}>{site.phone.display}</a> · <a href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
     </form>
   </div>
 </section>

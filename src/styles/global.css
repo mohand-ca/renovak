@@ -20,12 +20,17 @@
   --color-ink-950: #081a26;
 
   /* Accent — vert eucalyptus (rare et précieux) */
-  --color-sage: #6e8c7b;
-  --color-sage-600: #577664;
+  --color-sage: #6e8c7b; /* primitive : filets, anneaux de focus, halos (≥3:1) */
+  --color-sage-600: #50705d; /* texte sauge & fond d'action — AA ≥4.5:1 sur clair */
+  --color-sage-700: #3e5848; /* hover de l'action (eucalyptus profond) */
   --color-sage-100: #e3ebe5;
 
   /* Accent chaud secondaire — terre/argile (usage parcimonieux) */
   --color-clay: #c0674a;
+
+  /* Sémantique — erreur de validation (deux tons selon le fond) */
+  --color-danger: #b23b2c; /* sur fond clair — AA ≥4.5:1 */
+  --color-danger-on-dark: #f1a9a0; /* sur fond foncé (formulaire sombre) */
 
   /* Texte */
   --color-charcoal: #1f2421;
@@ -179,12 +184,12 @@
   }
   .btn-primary:active { transform: translateY(0); }
   .btn-accent {
-    background-color: var(--color-sage);
+    background-color: var(--color-sage-600);
     color: #fff;
     box-shadow: var(--shadow-soft);
   }
   .btn-accent:hover {
-    background-color: var(--color-sage-600);
+    background-color: var(--color-sage-700);
     transform: translateY(-2px);
     box-shadow: var(--shadow-glow);
   }
@@ -226,6 +231,68 @@
   .section--tight { padding-block: 3.5rem; }
   @media (min-width: 768px) {
     .section--tight { padding-block: 5rem; }
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   VALIDATION DE FORMULAIRE — erreurs accessibles (fond clair + foncé)
+   ─────────────────────────────────────────────────────────────────────────── */
+@layer components {
+  /* Astérisque de champ requis */
+  .field-required {
+    margin-inline-start: 0.15rem;
+    color: var(--color-danger);
+  }
+  .cta__form .field-required { color: var(--color-danger-on-dark); }
+
+  /* Message d'erreur sous le champ (révélé par JS, aria-live) */
+  .field-error {
+    display: none;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.4rem;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: var(--color-danger);
+  }
+  .cta__form .field-error { color: var(--color-danger-on-dark); }
+  .field-error.is-shown { display: flex; }
+  .field-error svg { width: 0.9rem; height: 0.9rem; flex-shrink: 0; }
+
+  /* Bordure des champs invalides */
+  [aria-invalid='true'] { border-color: var(--color-danger) !important; }
+  .cta__form [aria-invalid='true'] { border-color: var(--color-danger-on-dark) !important; }
+
+  /* Accusé de réception honnête (démo — rien n'est envoyé) */
+  .form-ack {
+    display: none;
+    margin-top: 1.25rem;
+    padding: 1rem 1.15rem;
+    border-radius: var(--radius-xl);
+    font-size: 0.92rem;
+    line-height: 1.55;
+    background: var(--color-sage-100);
+    color: var(--color-ink);
+    border: 1px solid color-mix(in srgb, var(--color-sage) 40%, var(--color-line));
+  }
+  .cta__form .form-ack {
+    background: color-mix(in srgb, var(--color-sage) 20%, transparent);
+    color: var(--color-paper);
+    border-color: color-mix(in srgb, var(--color-sage) 42%, transparent);
+  }
+  .form-ack.is-shown { display: block; }
+  .form-ack strong { font-family: var(--font-display); }
+  .form-ack a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+
+  /* Légende « * requis » */
+  .form-req-legend {
+    margin-top: 0.75rem;
+    font-size: 0.78rem;
+    color: var(--color-muted);
+  }
+  .cta__form .form-req-legend {
+    text-align: center;
+    color: color-mix(in srgb, var(--color-paper) 55%, transparent);
   }
 }
 

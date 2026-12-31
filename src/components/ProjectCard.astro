@@ -7,10 +7,14 @@ import type { CollectionEntry } from 'astro:content';
 interface Props {
   lang: Lang;
   project: CollectionEntry<'projets'>;
+  /** Niveau sémantique du titre selon le contexte : 2 en page galerie (sous le h1),
+      3 quand les cartes sont sous un h2 de section (ex. « Autres réalisations »). */
+  headingLevel?: 2 | 3;
 }
-const { lang, project } = Astro.props;
+const { lang, project, headingLevel = 3 } = Astro.props;
 const { data, id } = project;
 const href = localizedPath(`/realisations/${id}`, lang);
+const Heading = `h${headingLevel}` as const;
 ---
 
 <a href={href} class="project-card">
@@ -24,7 +28,7 @@ const href = localizedPath(`/realisations/${id}`, lang);
     <span class="project-card__cat">{localize(data.category, lang)}</span>
   </div>
   <div class="project-card__body">
-    <h3 class="project-card__title">{localize(data.title, lang)}</h3>
+    <Heading class="project-card__title">{localize(data.title, lang)}</Heading>
     <p class="project-card__meta">
       <Icon name="lucide:map-pin" />
       {data.location}{data.year ? ` · ${data.year}` : ''}

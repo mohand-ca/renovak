@@ -31,19 +31,22 @@ const t = useTranslations(lang);
       </ul>
     </div>
 
-    <form class="cta__form reveal" data-delay="100" novalidate>
+    <form class="cta__form reveal" data-delay="100" data-quote-form>
       <div class="cta__field">
-        <label for="f-name">{t('cta.name')}</label>
-        <input id="f-name" name="name" type="text" autocomplete="name" required />
+        <label for="f-name">{t('cta.name')} <span class="field-required" aria-hidden="true">*</span></label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err" />
+        <p class="field-error" id="f-name-err" role="alert"><Icon name="lucide:alert-circle" />{t('cta.errors.name')}</p>
       </div>
       <div class="cta__row">
         <div class="cta__field">
-          <label for="f-phone">{t('cta.phone')}</label>
-          <input id="f-phone" name="phone" type="tel" autocomplete="tel" required />
+          <label for="f-phone">{t('cta.phone')} <span class="field-required" aria-hidden="true">*</span></label>
+          <input id="f-phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="f-phone-err" />
+          <p class="field-error" id="f-phone-err" role="alert"><Icon name="lucide:alert-circle" />{t('cta.errors.phone')}</p>
         </div>
         <div class="cta__field">
           <label for="f-email">{t('cta.email')}</label>
-          <input id="f-email" name="email" type="email" autocomplete="email" />
+          <input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="f-email-err" />
+          <p class="field-error" id="f-email-err" role="alert"><Icon name="lucide:alert-circle" />{t('cta.errors.email')}</p>
         </div>
       </div>
       <div class="cta__field">
@@ -58,6 +61,11 @@ const t = useTranslations(lang);
         <Icon name="lucide:lock" /> {t('cta.privacy')}
       </p>
       <p class="cta__demo-note">{t('cta.placeholder_note')}</p>
+      <p class="form-req-legend">{t('cta.required_legend')}</p>
+      <div class="form-ack" data-ack role="status" aria-live="polite">
+        <strong>{t('cta.ack_title')}</strong> {t('cta.ack_body')}{' '}
+        <a href={site.phone.href}>{site.phone.display}</a> · <a href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
     </form>
   </div>
 </section>

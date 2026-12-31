@@ -167,7 +167,15 @@
     "project": "Décrivez votre projet",
     "send": "Envoyer la demande",
     "privacy": "Vos coordonnées restent confidentielles.",
-    "placeholder_note": "Formulaire de démonstration — le branchement d'envoi sera ajouté avec la fonctionnalité de devis."
+    "placeholder_note": "Formulaire de démonstration — le branchement d'envoi sera ajouté avec la fonctionnalité de devis.",
+    "required_legend": "Les champs marqués d'un astérisque (*) sont requis.",
+    "errors": {
+      "name": "Veuillez indiquer votre nom.",
+      "phone": "Veuillez indiquer un numéro de téléphone.",
+      "email": "Ce courriel semble invalide."
+    },
+    "ack_title": "Démonstration.",
+    "ack_body": "Votre demande n'a pas été envoyée : le branchement d'envoi viendra avec la fonctionnalité de devis. Pour nous joindre dès maintenant :"
   },
   "footer": {
     "tagline": "Rénovation et construction soignées dans le Grand Montréal.",
