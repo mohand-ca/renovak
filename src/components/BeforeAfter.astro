@@ -1,6 +1,7 @@
 ---
 import { useTranslations, route, type Lang } from '../i18n/utils';
 import Placeholder from './Placeholder.astro';
+import { beforeAfter } from '../config/images';
 import { Icon } from 'astro-icon/components';
 
 interface Props {
@@ -26,10 +27,10 @@ const thumbs: { v: 1 | 2 | 3 | 4 | 5 | 6; label: string }[] = [
 
     <div class="ba reveal" data-ba>
       <div class="ba__img ba__img--after">
-        <Placeholder variant={6} ratio="16/9" label={t('gallery.after')} icon="sparkles" />
+        <Placeholder src={beforeAfter.after} alt={t('gallery.after')} variant={6} ratio="16/9" label={t('gallery.after')} icon="sparkles" />
       </div>
       <div class="ba__img ba__img--before" data-ba-before>
-        <Placeholder variant={4} ratio="16/9" label={t('gallery.before')} icon="image" />
+        <Placeholder src={beforeAfter.before} alt={t('gallery.before')} variant={4} ratio="16/9" label={t('gallery.before')} icon="image" />
       </div>
 
       <div class="ba__handle" data-ba-handle>
@@ -55,7 +56,7 @@ const thumbs: { v: 1 | 2 | 3 | 4 | 5 | 6; label: string }[] = [
       {
         thumbs.map((th, i) => (
           <figure class="ba-thumb reveal" data-delay={i * 70}>
-            <Placeholder variant={th.v} ratio="4/3" label={th.label} icon="camera" />
+            <Placeholder src={beforeAfter.thumbs[i]} alt={th.label} variant={th.v} ratio="4/3" label={th.label} icon="camera" />
           </figure>
         ))
       }

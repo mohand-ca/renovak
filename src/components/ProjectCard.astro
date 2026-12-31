@@ -1,6 +1,7 @@
 ---
 import { localize, localizedPath, type Lang } from '../i18n/utils';
 import Placeholder from './Placeholder.astro';
+import { projectImages } from '../config/images';
 import { Icon } from 'astro-icon/components';
 import type { CollectionEntry } from 'astro:content';
 
@@ -20,6 +21,8 @@ const Heading = `h${headingLevel}` as const;
 <a href={href} class="project-card">
   <div class="project-card__media">
     <Placeholder
+      src={projectImages[id]}
+      alt={localize(data.title, lang)}
       variant={data.variant as 1 | 2 | 3 | 4 | 5 | 6}
       ratio="4/3"
       label={localize(data.category, lang)}

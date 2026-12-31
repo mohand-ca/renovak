@@ -4,6 +4,7 @@ import { Icon } from 'astro-icon/components';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import PageHeader from './PageHeader.astro';
 import Placeholder from './Placeholder.astro';
+import { projectImages } from '../config/images';
 import ProjectCard from './ProjectCard.astro';
 import CtaBand from './CtaBand.astro';
 
@@ -15,6 +16,15 @@ const { lang, project } = Astro.props;
 const t = useTranslations(lang);
 const { data } = project;
 const v = data.variant as 1 | 2 | 3 | 4 | 5 | 6;
+
+// Couverture = photo du projet ; galerie = deux autres photos de projet (variété,
+// toutes réelles) tant que le client n'a pas fourni plusieurs clichés par projet.
+const cover = projectImages[project.id] ?? null;
+const galleryPics = Object.entries(projectImages)
+  .filter(([slug]) => slug !== project.id)
+  .map(([, img]) => img)
+  .filter(Boolean)
+  .slice(0, 2);
 
 const others = (await getCollection('projets'))
   .filter((p) => p.id !== project.id)
@@ -42,7 +52,7 @@ const meta = [
 <section class="section">
   <div class="u-container">
     <div class="pd-cover">
-      <Placeholder variant={v} ratio="16/9" label={localize(data.title, lang)} icon="camera" />
+      <Placeholder src={cover} alt={localize(data.title, lang)} variant={v} ratio="16/9" label={localize(data.title, lang)} icon="camera" />
     </div>
 
     <div class="pd-body">
@@ -50,8 +60,8 @@ const meta = [
         <h2 class="pd-h2">{t('pages.project.about_title')}</h2>
         <p class="pd-desc">{localize(data.description, lang)}</p>
         <div class="pd-gallery">
-          <Placeholder variant={((v % 6) + 1) as 1|2|3|4|5|6} ratio="4/3" label="Photo" icon="image" />
-          <Placeholder variant={(((v + 1) % 6) + 1) as 1|2|3|4|5|6} ratio="4/3" label="Photo" icon="image" />
+          <Placeholder src={galleryPics[0]} alt={localize(data.title, lang)} variant={((v % 6) + 1) as 1|2|3|4|5|6} ratio="4/3" label="Photo" icon="image" />
+          <Placeholder src={galleryPics[1]} alt={localize(data.title, lang)} variant={(((v + 1) % 6) + 1) as 1|2|3|4|5|6} ratio="4/3" label="Photo" icon="image" />
         </div>
       </div>
 

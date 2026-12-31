@@ -1,22 +1,38 @@
 ---
 /**
- * Image de substitution UNIFIÉE.
- * Tant que le client n'a pas fourni ses photos, toutes les « images » partagent
- * le même traitement (dégradé de marque + grain + cadre d'angle) pour que le
- * site paraisse art-dirigé et non « template avec du stock dépareillé ».
+ * Image de substitution UNIFIÉE — désormais « image-capable ».
  *
- * Remplacement futur : échanger ce composant par <img> / <Image> Astro.
+ *  • Si `src` est fourni (image importée d'astro:assets) → vraie photo optimisée
+ *    (WebP/AVIF, lazy-loading) dans le même cadre/ratio.
+ *  • Sinon → dégradé de marque + grain + cadre d'angle (fallback inchangé), pour
+ *    que le site reste art-dirigé tant qu'une photo manque.
+ *
+ * Images provisoires centralisées dans `src/config/images.ts`. Pour passer aux
+ * vraies photos du client : remplacer les fichiers de `src/assets/stock/` (mêmes
+ * noms) OU mettre `src` à null dans images.ts pour revenir au dégradé.
  */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+
 interface Props {
+  src?: ImageMetadata | null; // photo réelle (prioritaire sur le dégradé)
+  alt?: string; // description de la photo (obligatoire si src)
   variant?: 1 | 2 | 3 | 4 | 5 | 6;
   label?: string;
   class?: string;
   ratio?: string; // ex. "4/3", "16/9", "3/4"
   icon?: string; // nom d'icône lucide
 }
-const { variant = 1, label, class: className = '', ratio = '4/3', icon = 'image' } = Astro.props;
-
-import { Icon } from 'astro-icon/components';
+const {
+  src,
+  alt = '',
+  variant = 1,
+  label,
+  class: className = '',
+  ratio = '4/3',
+  icon = 'image',
+} = Astro.props;
 
 const gradients: Record<number, string> = {
   1: 'linear-gradient(145deg, #1d4256 0%, #122e3f 55%, #0c2130 100%)',
@@ -28,21 +44,27 @@ const gradients: Record<number, string> = {
 };
 ---
 
-<div
-  class:list={['ph grain', className]}
-  style={`--ph-grad:${gradients[variant]}; aspect-ratio:${ratio};`}
->
-  <span class="ph__bracket ph__bracket--tl" aria-hidden="true"></span>
-  <span class="ph__bracket ph__bracket--br" aria-hidden="true"></span>
-  {
-    label && (
-      <span class="ph__label">
-        <Icon name={`lucide:${icon}`} />
-        {label}
-      </span>
-    )
-  }
-</div>
+{
+  src ? (
+    <div class:list={['ph ph--photo', className]} style={`aspect-ratio:${ratio};`}>
+      <Image src={src} alt={alt} class="ph__img" widths={[480, 800, 1200, 1600]} sizes="(min-width: 768px) 50vw, 100vw" />
+    </div>
+  ) : (
+    <div
+      class:list={['ph grain', className]}
+      style={`--ph-grad:${gradients[variant]}; aspect-ratio:${ratio};`}
+    >
+      <span class="ph__bracket ph__bracket--tl" aria-hidden="true" />
+      <span class="ph__bracket ph__bracket--br" aria-hidden="true" />
+      {label && (
+        <span class="ph__label">
+          <Icon name={`lucide:${icon}`} />
+          {label}
+        </span>
+      )}
+    </div>
+  )
+}
 
 <style>
   .ph {
@@ -54,6 +76,14 @@ const gradients: Record<number, string> = {
     box-shadow: var(--shadow-soft);
     display: grid;
     place-items: center;
+  }
+  /* Variante photo réelle : l'image remplit le cadre (même ratio/rayon). */
+  .ph--photo { background: var(--color-paper-dim); }
+  .ph__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
   /* glow radial doux pour donner de la lumière */
   .ph::before {

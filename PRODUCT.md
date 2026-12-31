@@ -70,8 +70,11 @@ pour l'architecture de confiance, **sans copier**, avec une identité distincte.
 - **Réel** : numéro de téléphone et courriel du client.
 - **Placeholder (à remplacer avant mise en ligne, fictif tant que non fourni)** : nom de
   l'entreprise, licence RBQ, adresse, année de fondation, badges/affiliations, statistiques,
-  heures d'ouverture, réseaux sociaux, **toutes les images/photos**, textes des
-  services / projets / témoignages / FAQ.
+  heures d'ouverture, réseaux sociaux, textes des services / projets / témoignages / FAQ.
+- **Photos de stock provisoires (licence Unsplash, à remplacer par les vraies réalisations)** :
+  toutes les images du site utilisent du stock libre branché via `src/config/images.ts`
+  (provenance : `src/assets/stock/README.md`). Ce ne sont **pas** les réalisations réelles de
+  l'entrepreneur — à remplacer avant mise en ligne.
 - Aucune statistique, aucun témoignage, aucune accréditation ne doit être présenté comme réel
   tant que le client ne l'a pas fourni.
 

@@ -19,6 +19,8 @@
 ## Encore en placeholder (à remplacer avant mise en ligne)
 
 Adresse, **licence RBQ**, année de fondation, badges/affiliations, statistiques, heures d'ouverture,
-réseaux sociaux, **toutes les images** (fonds dégradés unifiés), textes des services/témoignages/FAQ.
+réseaux sociaux, textes des services/témoignages/FAQ, et **toutes les images** : des **photos de
+stock Unsplash provisoires** sont branchées en attendant les vraies réalisations du client
+(voir `src/assets/stock/README.md` et `src/config/images.ts`). À remplacer avant mise en ligne.
 
 Tout est centralisé : voir `src/config/site.ts` et `src/i18n/{fr,en}.json`.

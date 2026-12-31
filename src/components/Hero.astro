@@ -1,6 +1,8 @@
 ---
 import { useTranslations, type Lang } from '../i18n/utils';
 import { stats } from '../config/site';
+import { heroImages } from '../config/images';
+import { getImage } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 
 interface Props {
@@ -11,15 +13,30 @@ const t = useTranslations(lang);
 
 // Statistiques affichées dans la barre du hero (3 premières de la config).
 const heroStats = stats.slice(0, 3);
+
+// Scènes de fond : vraies photos optimisées (WebP) + voile de marque teinté
+// bleu-sarcelle pour garder l'identité et la lisibilité du texte blanc.
+// (Si heroImages est vide, on retombe sur les dégradés via le fallback CSS.)
+const tints = [
+  'radial-gradient(90% 80% at 75% 18%, rgba(214,126,94,0.35), transparent 58%), linear-gradient(150deg, rgba(26,65,85,0.70) 0%, rgba(12,33,48,0.82) 100%)',
+  'radial-gradient(85% 75% at 20% 22%, rgba(123,160,139,0.35), transparent 60%), linear-gradient(150deg, rgba(22,58,76,0.72) 0%, rgba(12,33,48,0.84) 100%)',
+  'radial-gradient(80% 70% at 55% 26%, rgba(123,160,139,0.32), transparent 62%), linear-gradient(160deg, rgba(26,65,85,0.70) 0%, rgba(12,33,48,0.82) 100%)',
+];
+const heroScenes = await Promise.all(
+  heroImages.slice(0, 3).map(async (img, i) => {
+    const opt = await getImage({ src: img, width: 1920, format: 'webp', quality: 68 });
+    return `background-image: ${tints[i]}, url(${opt.src});`;
+  }),
+);
 ---
 
 <section class="hero">
   <!-- Fond immersif : 3 scènes qui se fondent + zoom lent (Ken Burns).
        Remplacement futur : mettre une <img>/<Image> à la place de chaque .hero__scene. -->
   <div class="hero__bg" aria-hidden="true">
-    <div class="hero__scene hero__scene--1 grain"></div>
-    <div class="hero__scene hero__scene--2 grain"></div>
-    <div class="hero__scene hero__scene--3 grain"></div>
+    <div class="hero__scene hero__scene--1 grain" style={heroScenes[0]}></div>
+    <div class="hero__scene hero__scene--2 grain" style={heroScenes[1]}></div>
+    <div class="hero__scene hero__scene--3 grain" style={heroScenes[2]}></div>
     <div class="hero__overlay"></div>
   </div>
 
@@ -86,29 +103,15 @@ const heroStats = stats.slice(0, 3);
     opacity: 0;
     will-change: transform, opacity;
     animation: hero-cross 21s ease-in-out infinite, hero-kenburns 21s ease-in-out infinite;
+    /* La vraie photo + le voile teinté sont injectés en inline (voir frontmatter).
+       Fallback si aucune image : la couleur de .hero__bg reste visible. */
+    background-color: #1a4155;
+    background-size: cover;
+    background-position: center;
   }
-  /* 3 scènes : bleu-sarcelle profond et lumineux (pas noir), halos sauge/clay vifs */
-  .hero__scene--1 {
-    background:
-      radial-gradient(90% 80% at 75% 18%, rgba(214, 126, 94, 0.5), transparent 58%),
-      radial-gradient(70% 65% at 15% 88%, rgba(120, 155, 135, 0.45), transparent 68%),
-      linear-gradient(150deg, #2a5568 0%, #1a4155 100%);
-    animation-delay: 0s;
-  }
-  .hero__scene--2 {
-    background:
-      radial-gradient(85% 75% at 20% 22%, rgba(123, 160, 139, 0.5), transparent 60%),
-      radial-gradient(70% 60% at 85% 82%, rgba(214, 126, 94, 0.3), transparent 70%),
-      linear-gradient(150deg, #235066 0%, #163a4c 100%);
-    animation-delay: -7s;
-  }
-  .hero__scene--3 {
-    background:
-      radial-gradient(80% 70% at 55% 26%, rgba(123, 160, 139, 0.42), transparent 62%),
-      radial-gradient(62% 60% at 14% 72%, rgba(214, 126, 94, 0.3), transparent 68%),
-      linear-gradient(160deg, #295a70 0%, #184154 100%);
-    animation-delay: -14s;
-  }
+  .hero__scene--1 { animation-delay: 0s; }
+  .hero__scene--2 { animation-delay: -7s; }
+  .hero__scene--3 { animation-delay: -14s; }
   /* Voile modéré pour la lisibilité du texte blanc (plus léger que l'original) */
   .hero__overlay {
     position: absolute;

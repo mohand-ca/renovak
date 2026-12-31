@@ -52,6 +52,12 @@ Passage d'une page unique à un **site multi-pages** (32 pages générées, FR +
 - [ ] Déplacer vers i18n les quelques textes encore en ligne dans `Hero`/`BeforeAfter`/`ServiceArea`.
 - [ ] SEO complet : sitemap, `hreflang`, Open Graph images.
 - [ ] **Intégrer les vraies photos** (hero en image de fond + galerie/projets) — levier n°1 demandé par le client.
+  - ✅ Système image branché : `Placeholder` accepte une photo (`src`), optimisée via `astro:assets`
+    (WebP/AVIF), avec fallback dégradé. Mapping centralisé dans `src/config/images.ts`.
+  - ⏳ **Photos de stock provisoires** (Unsplash, licence libre) en place partout (hero, services,
+    projets, avant/après, équipe). **Toujours à remplacer** par les vraies réalisations du client
+    (déposer la vraie image sur le même nom dans `src/assets/stock/` → zéro code). Voir
+    `src/assets/stock/README.md`.
 
 ## Phase 2 — Extensions (architecture déjà prête)
 

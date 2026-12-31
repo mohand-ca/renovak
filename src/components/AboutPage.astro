@@ -3,6 +3,7 @@ import { useTranslations, type Lang } from '../i18n/utils';
 import { Icon } from 'astro-icon/components';
 import PageHeader from './PageHeader.astro';
 import Placeholder from './Placeholder.astro';
+import { teamImage } from '../config/images';
 import Stats from './Stats.astro';
 import CtaBand from './CtaBand.astro';
 
@@ -30,7 +31,7 @@ const icons = ['badge-dollar-sign', 'calendar-check', 'user-round-check', 'shiel
       <p>{t('pages.about.body2')}</p>
     </div>
     <div class="about__media">
-      <Placeholder variant={4} ratio="4/5" label={lang === 'fr' ? 'Notre équipe' : 'Our team'} icon="users" />
+      <Placeholder src={teamImage} alt={lang === 'fr' ? 'Notre équipe' : 'Our team'} variant={4} ratio="4/5" label={lang === 'fr' ? 'Notre équipe' : 'Our team'} icon="users" />
     </div>
   </div>
 </section>
