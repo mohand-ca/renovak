@@ -106,3 +106,28 @@ export const routes = {
 export function route(key: keyof typeof routes, lang: Lang): string {
   return routes[key][lang];
 }
+
+/** Normalise un chemin avec un slash final (comme les URLs générées par Astro). */
+export function withTrailingSlash(path: string): string {
+  return path.endsWith('/') ? path : path + '/';
+}
+
+/**
+ * Renvoie les chemins équivalents FR/EN d'une page, pour le `hreflang` et le sitemap.
+ * Gère le seul slug divergent (`/a-propos/` ⇄ `/en/about/`) via la table `routes` ;
+ * toutes les autres pages partagent le slug (simple bascule du préfixe `/en`).
+ */
+export function alternates(pathname: string): Record<Lang, string> {
+  const path = withTrailingSlash(pathname);
+
+  // 1) Pages nommées (slugs pouvant différer) : recherche dans la table des routes.
+  for (const pair of Object.values(routes)) {
+    if (withTrailingSlash(pair.fr) === path || withTrailingSlash(pair.en) === path) {
+      return { fr: withTrailingSlash(pair.fr), en: withTrailingSlash(pair.en) };
+    }
+  }
+
+  // 2) Pages détail (slug partagé) : bascule du préfixe `/en`.
+  if (path.startsWith('/en/')) return { fr: path.slice(3), en: path };
+  return { fr: path, en: '/en' + path };
+}

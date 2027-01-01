@@ -57,7 +57,11 @@ Passage d'une page unique à un **site multi-pages** (32 pages générées, FR +
     valeurs de l'entreprise (`about`), **projets** (titres/lieux/années + marqueur « démo » conservé),
     **témoignages**, statistiques, licence RBQ et coordonnées légales.
 - [ ] Déplacer vers i18n les quelques textes encore en ligne dans `Hero`/`BeforeAfter`/`ServiceArea`.
-- [ ] SEO complet : sitemap, `hreflang`, Open Graph images.
+- ✅ **SEO complet** : `sitemap.xml` + `robots.txt` (endpoints, zéro dépendance), liens
+  `hreflang` FR/EN/x-default dans le `<head>` **et** le sitemap (cas divergent
+  `/a-propos/` ⇄ `/en/about/` géré via le helper `alternates()`), `og:image`
+  (1200×630 générée via `astro:assets` — **stock provisoire**, à remplacer avec les vraies
+  photos), `og:url`, `og:locale:alternate` et Twitter Card `summary_large_image`.
 - [ ] **Intégrer les vraies photos** (hero en image de fond + galerie/projets) — levier n°1 demandé par le client.
   - ✅ Système image branché : `Placeholder` accepte une photo (`src`), optimisée via `astro:assets`
     (WebP/AVIF), avec fallback dégradé. Mapping centralisé dans `src/config/images.ts`.
