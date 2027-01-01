@@ -18,9 +18,9 @@ const heroStats = stats.slice(0, 3);
 // bleu-sarcelle pour garder l'identité et la lisibilité du texte blanc.
 // (Si heroImages est vide, on retombe sur les dégradés via le fallback CSS.)
 const tints = [
-  'radial-gradient(90% 80% at 75% 18%, rgba(214,126,94,0.35), transparent 58%), linear-gradient(150deg, rgba(26,65,85,0.70) 0%, rgba(12,33,48,0.82) 100%)',
-  'radial-gradient(85% 75% at 20% 22%, rgba(123,160,139,0.35), transparent 60%), linear-gradient(150deg, rgba(22,58,76,0.72) 0%, rgba(12,33,48,0.84) 100%)',
-  'radial-gradient(80% 70% at 55% 26%, rgba(123,160,139,0.32), transparent 62%), linear-gradient(160deg, rgba(26,65,85,0.70) 0%, rgba(12,33,48,0.82) 100%)',
+  'radial-gradient(90% 80% at 75% 18%, rgba(214,126,94,0.22), transparent 60%), linear-gradient(150deg, rgba(26,65,85,0.40) 0%, rgba(12,33,48,0.58) 100%)',
+  'radial-gradient(85% 75% at 20% 22%, rgba(123,160,139,0.22), transparent 62%), linear-gradient(150deg, rgba(22,58,76,0.42) 0%, rgba(12,33,48,0.60) 100%)',
+  'radial-gradient(80% 70% at 55% 26%, rgba(123,160,139,0.20), transparent 64%), linear-gradient(160deg, rgba(26,65,85,0.40) 0%, rgba(12,33,48,0.58) 100%)',
 ];
 const heroScenes = await Promise.all(
   heroImages.slice(0, 3).map(async (img, i) => {
@@ -112,13 +112,14 @@ const heroScenes = await Promise.all(
   .hero__scene--1 { animation-delay: 0s; }
   .hero__scene--2 { animation-delay: -7s; }
   .hero__scene--3 { animation-delay: -14s; }
-  /* Voile modéré pour la lisibilité du texte blanc (plus léger que l'original) */
+  /* Voile léger : scrim radial concentré derrière le texte centré + bas assombri
+     pour les stats. Laisse respirer la photo sur les bords/le haut. */
   .hero__overlay {
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(180deg, rgba(14, 42, 56, 0.28) 0%, rgba(14, 42, 56, 0.12) 45%, rgba(14, 42, 56, 0.6) 100%),
-      linear-gradient(90deg, rgba(14, 42, 56, 0.4) 0%, transparent 60%);
+      radial-gradient(130% 80% at 50% 48%, rgba(8, 26, 38, 0.48), transparent 70%),
+      linear-gradient(180deg, rgba(14, 42, 56, 0.2) 0%, transparent 42%, rgba(12, 33, 48, 0.6) 100%);
   }
 
   @keyframes hero-cross {
@@ -171,6 +172,7 @@ const heroScenes = await Promise.all(
     line-height: 0.98;
     letter-spacing: -0.03em;
     color: #fff;
+    text-shadow: 0 2px 24px rgba(8, 26, 38, 0.45);
     opacity: 0;
     animation: hero-rise 0.9s var(--ease-out-soft) 0.2s forwards;
   }
@@ -185,7 +187,8 @@ const heroScenes = await Promise.all(
     max-width: 36rem;
     font-size: clamp(1.05rem, 1rem + 0.4vw, 1.25rem);
     line-height: 1.6;
-    color: color-mix(in srgb, var(--color-paper) 84%, transparent);
+    color: color-mix(in srgb, var(--color-paper) 90%, transparent);
+    text-shadow: 0 1px 12px rgba(8, 26, 38, 0.45);
     opacity: 0;
     animation: hero-rise 0.9s var(--ease-out-soft) 0.35s forwards;
   }
