@@ -69,6 +69,13 @@ Passage d'une page unique à un **site multi-pages** (32 pages générées, FR +
     projets, avant/après, équipe). **Toujours à remplacer** par les vraies réalisations du client
     (déposer la vraie image sur le même nom dans `src/assets/stock/` → zéro code). Voir
     `src/assets/stock/README.md`.
+- ✅ **Page 404 bilingue** (`src/pages/404.astro`) : page d'erreur centrée, FR par défaut avec
+  bascule EN par amélioration progressive (si l'URL cassée est sous `/en/` ; sans JS → FR propre),
+  `noindex` (option ajoutée à `BaseLayout`). ⚠️ **Déploiement** : déclarer `dist/404.html` comme
+  page d'erreur du serveur (`error_page 404 /404.html;` nginx / `ErrorDocument 404 /404.html` apache).
+- ✅ **Rythme vertical des pages internes corrigé** : le `padding-top` de `PageHeader` créait un
+  grand vide sous le menu (header `sticky`, déjà dans le flux). Ramené à 5rem desktop / 3.5rem mobile
+  (vide sous la barre : 160→80px desktop, 136→56px mobile ; mesuré Playwright).
 
 ## Phase 2 — Extensions (architecture déjà prête)
 
