@@ -40,16 +40,18 @@ const home = localizedPath('/', lang);
 </section>
 
 <style>
+  /* Le header est sticky (dans le flux, ~4.75rem) : pas besoin de le « dégager ».
+     Ce padding n'est que la respiration sous la barre de menu. */
   .page-header {
     position: relative;
-    padding-top: 8.5rem;
+    padding-top: 3.5rem;
     padding-bottom: 3.5rem;
     background: linear-gradient(180deg, var(--color-paper), var(--color-paper-dim));
     border-bottom: 1px solid var(--color-line);
     overflow: hidden;
   }
   @media (min-width: 768px) {
-    .page-header { padding-top: 10rem; padding-bottom: 4.5rem; }
+    .page-header { padding-top: 5rem; padding-bottom: 4.5rem; }
   }
   .page-header__glow {
     position: absolute;
