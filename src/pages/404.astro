@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { useTranslations, route } from '../i18n/utils';
+
+// Page d'erreur statique unique (dist/404.html) servie pour toute URL inconnue.
+// FR par défaut (locale par défaut) ; bascule EN par amélioration progressive
+// si l'URL cassée est sous /en/ (voir le script en bas). Sans JS : FR, propre.
+const fr = useTranslations('fr');
+const en = useTranslations('en');
+const e = (k: string) => ({ fr: fr(`notFound.${k}`), en: en(`notFound.${k}`) });
+
+const eyebrow = e('eyebrow');
+const title = e('title');
+const message = e('message');
+const homeLabel = e('home');
+const contactLabel = e('contact');
+---
+
+<BaseLayout lang="fr" title={fr('notFound.metaTitle')} noindex>
+  <section class="nf">
+    <div class="nf__glow" aria-hidden="true"></div>
+    <div class="u-container nf__inner">
+      <p class="nf__code" aria-hidden="true">404</p>
+      <p class="eyebrow" data-en={eyebrow.en}>{eyebrow.fr}</p>
+      <h1 class="nf__title" data-en={title.en}>{title.fr}</h1>
+      <p class="nf__message" data-en={message.en}>{message.fr}</p>
+      <div class="nf__actions">
+        <a
+          class="btn btn-accent"
+          href={route('home', 'fr')}
+          data-href-en={route('home', 'en')}
+          data-en={homeLabel.en}>{homeLabel.fr}</a>
+        <a
+          class="btn btn-ghost"
+          href={route('contact', 'fr')}
+          data-href-en={route('contact', 'en')}
+          data-en={contactLabel.en}>{contactLabel.fr}</a>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline define:vars={{ enTitle: en('notFound.metaTitle') }}>
+    // Amélioration progressive : si l'URL demandée est anglaise, passe le contenu en EN.
+    const p = location.pathname;
+    if (p === '/en' || p.startsWith('/en/')) {
+      document.documentElement.lang = 'en';
+      document.title = enTitle;
+      document.querySelectorAll('[data-en]').forEach((el) => {
+        el.textContent = el.getAttribute('data-en');
+      });
+      document.querySelectorAll('[data-href-en]').forEach((el) => {
+        el.setAttribute('href', el.getAttribute('data-href-en'));
+      });
+    }
+  </script>
+</BaseLayout>
+
+<style>
+  .nf {
+    position: relative;
+    overflow: hidden;
+    min-height: calc(100vh - 4.75rem);
+    display: grid;
+    place-items: center;
+    padding: 5rem 0 6rem;
+    background: linear-gradient(180deg, var(--color-paper), var(--color-paper-dim));
+  }
+  .nf__glow {
+    position: absolute;
+    top: -30%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 48rem;
+    height: 48rem;
+    background: radial-gradient(circle, color-mix(in srgb, var(--color-sage) 14%, transparent), transparent 62%);
+    pointer-events: none;
+  }
+  .nf__inner {
+    position: relative;
+    text-align: center;
+    max-width: 42rem;
+  }
+  .nf__code {
+    font-family: var(--font-display, 'Space Grotesk Variable', sans-serif);
+    font-weight: 600;
+    line-height: 1;
+    font-size: clamp(5rem, 3rem + 14vw, 11rem);
+    letter-spacing: -0.04em;
+    color: color-mix(in srgb, var(--color-sage) 30%, var(--color-paper-dim));
+  }
+  .nf__title {
+    margin-top: 0.5rem;
+    font-size: clamp(1.9rem, 1.3rem + 2.4vw, 3rem);
+    line-height: 1.05;
+  }
+  .nf__message {
+    margin: 1.1rem auto 0;
+    max-width: 34rem;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--color-muted);
+  }
+  .nf__actions {
+    margin-top: 2.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    justify-content: center;
+  }
+</style>

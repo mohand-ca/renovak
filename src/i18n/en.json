@@ -3,6 +3,14 @@
     "title": "{siteName} — Renovation & Construction, Greater Montreal",
     "description": "{siteName}: general contractor for renovation across Greater Montreal. Kitchens, bathrooms, basements and additions — at a fixed price, on schedule and backed by a written warranty. Free, no-obligation quote."
   },
+  "notFound": {
+    "metaTitle": "Page not found — {siteName}",
+    "eyebrow": "Error 404",
+    "title": "This page can't be found",
+    "message": "The page you're looking for has moved, been renamed, or no longer exists. Let's get you back on track.",
+    "home": "Back to home",
+    "contact": "Contact us"
+  },
   "nav": {
     "services": "Services",
     "realisations": "Projects",
